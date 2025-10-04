@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics - Bella Fashion</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <link rel="stylesheet" href="/static/css/admin.css">
+  <link rel="stylesheet" href="/static/css/seller-dashboard.css">
+</head>
+<body>
+  <div class="admin-container">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <i class="fas fa-store"></i>
+          <span class="brand-text">Seller Panel</span>
+        </div>
+        <button class="sidebar-toggle" id="sidebarToggle">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Main</div>
+          <div>
+            <a href="sellerdashboard.html" class="nav-item">
+              <i class="fas fa-tachometer-alt"></i>
+              <span class="nav-text">Dashboard</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-divider"></div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Products</div>
+          <div>
+            <a href="add_product.html" class="nav-item">
+              <i class="fas fa-plus-circle"></i>
+              <span class="nav-text">Add Product</span>
+            </a>
+          </div>
+          <div>
+            <a href="inventory.html" class="nav-item">
+              <i class="fas fa-box-open"></i>
+              <span class="nav-text">Manage Inventory</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-divider"></div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Orders</div>
+          <div>
+            <a href="orders.html" class="nav-item">
+              <i class="fas fa-receipt"></i>
+              <span class="nav-text">View Orders</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-divider"></div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Reports</div>
+          <div>
+            <a href="analytics.html" class="nav-item active">
+              <i class="fas fa-chart-line"></i>
+              <span class="nav-text">Analytics</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-footer">
+        <a href="../Public/index.html" class="nav-item">
+          <i class="fas fa-home"></i>
+          <span class="nav-text">Back to Home</span>
+        </a>
+        <a href="../Authenticator/login.html" class="nav-item logout-btn" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i>
+          <span class="nav-text">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button class="mobile-toggle" id="mobileToggle">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search...">
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="topbar-action">
+            <i class="fas fa-bell"></i>
+            <span class="notification-dot"></span>
+          </button>
+          <button class="topbar-action">
+            <i class="fas fa-envelope"></i>
+          </button>
+          <div class="user-profile">
+            <img src="/placeholder.svg?height=40&width=40" alt="Seller">
+            <div class="user-info">
+              <span class="user-name">Seller</span>
+              <span class="user-role">Seller</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <div class="page-header">
+          <h1 class="page-title">Analytics & Reports</h1>
+          <p class="page-subtitle">Track performance, sales, and orders over time.</p>
+        </div>
+
+        <div class="data-card" style="padding: 16px;">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="data-card" style="padding: 16px;">
+                <h6 class="text-muted">Sales This Month</h6>
+                <div class="fs-4 fw-bold" id="analyticsSales">₱0.00</div>
+                <small class="text-muted" id="analyticsSalesDelta">+0% from last month</small>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="data-card" style="padding: 16px;">
+                <h6 class="text-muted">Orders This Week</h6>
+                <div class="fs-4 fw-bold" id="analyticsOrders">0</div>
+                <small class="text-muted" id="analyticsOrdersDelta">+0% from last week</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/js/seller-dashboard.js"></script>
+</body>
+</html>

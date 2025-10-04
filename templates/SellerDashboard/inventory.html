@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Inventory - Grande</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <link rel="stylesheet" href="/static/css/admin.css">
+  <link rel="stylesheet" href="/static/css/seller-dashboard.css">
+  <link rel="stylesheet" href="/static/css/inventory.css">
+
+</head>
+<body>
+  <!-- Seller Admin Layout -->
+  <div class="admin-container">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <i class="fas fa-store"></i>
+        <span class="brand-text">Seller Panel</span>
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  
+  <div class="sidebar-nav">
+    <div class="nav-section">
+      <div class="nav-section-title">Main</div>
+      <div>
+        <a href="sellerdashboard.html" class="nav-item">
+          <i class="fas fa-tachometer-alt"></i>
+          <span class="nav-text">Dashboard</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="nav-divider"></div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">Products</div>
+      <div>
+        <a href="add_product.html" class="nav-item">
+          <i class="fas fa-plus-circle"></i>
+          <span class="nav-text">Add Product</span>
+        </a>
+      </div>
+      <div>
+        <a href="inventory.html" class="nav-item active">
+          <i class="fas fa-box-open"></i>
+          <span class="nav-text">Manage Inventory</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="nav-divider"></div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">Orders</div>
+      <div>
+        <a href="orders.html" class="nav-item">
+          <i class="fas fa-receipt"></i>
+          <span class="nav-text">View Orders</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="nav-divider"></div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">Reports</div>
+      <div>
+        <a href="analytics.html" class="nav-item">
+          <i class="fas fa-chart-line"></i>
+          <span class="nav-text">Analytics</span>
+        </a>
+      </div>
+    </div>
+    </div>
+    <div class="sidebar-footer">
+      <a href="../Public/index.html" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span class="nav-text">Back to Home</span>
+      </a>
+      <a href="../Authenticator/login.html" class="nav-item logout-btn" onclick="logout(); return false;">
+        <i class="fas fa-sign-out-alt"></i>
+        <span class="nav-text">Logout</span>
+      </a>
+    </div>
+  </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <!-- Admin-style Topbar -->
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button class="mobile-toggle" id="mobileToggle">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search...">
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="topbar-action">
+            <i class="fas fa-bell"></i>
+            <span class="notification-dot"></span>
+          </button>
+          <button class="topbar-action">
+            <i class="fas fa-envelope"></i>
+          </button>
+          <div class="user-profile">
+            <img src="/placeholder.svg?height=40&width=40" alt="Seller">
+            <div class="user-info">
+              <span class="user-name">Seller</span>
+              <span class="user-role">Seller</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="admin-content" id="adminContent">
+
+    <main class="container-fluid my-4">
+      <!-- Inventory Section -->
+      <div class="content-section active" id="inventorySection">
+        
+        <!-- Inventory Stats -->
+        <div class="row g-4 mb-4">
+          <div class="col-lg-3 col-md-6">
+            <div class="inventory-stat-card total-products">
+              <div class="stat-icon">
+                <i class="fas fa-box"></i>
+              </div>
+              <div class="stat-info">
+                <div class="stat-number" id="totalProducts">0</div>
+                <div class="stat-label">Total Products</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-3 col-md-6">
+            <div class="inventory-stat-card total-variants">
+              <div class="stat-icon">
+                <i class="fas fa-tags"></i>
+              </div>
+              <div class="stat-info">
+                <div class="stat-number" id="totalVariants">0</div>
+                <div class="stat-label">Total Variants</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-3 col-md-6">
+            <div class="inventory-stat-card low-stock">
+              <div class="stat-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+              </div>
+              <div class="stat-info">
+                <div class="stat-number" id="lowStockCount">0</div>
+                <div class="stat-label">Low Stock Items</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-3 col-md-6">
+            <div class="inventory-stat-card out-of-stock">
+              <div class="stat-icon">
+                <i class="fas fa-times-circle"></i>
+              </div>
+              <div class="stat-info">
+                <div class="stat-number" id="outOfStockCount">0</div>
+                <div class="stat-label">Out of Stock</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Enhanced Controls -->
+        <div class="card modern-card mb-4">
+          <div class="card-header border-0 pb-0">
+            <h5 class="card-title mb-0">
+              <i class="fas fa-filter text-primary me-2"></i>Filter & Search
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="row g-3 align-items-end">
+              <div class="col-lg-4 col-md-6">
+                <label class="form-label fw-semibold">Search Products</label>
+                <div class="search-input-group">
+                  <div class="input-group">
+                    <span class="input-group-text">
+                      <i class="fas fa-search text-muted"></i>
+                    </span>
+                    <input type="text" class="form-control" placeholder="Search by name, SKU, or description..." id="searchInput">
+                    <button class="btn btn-outline-secondary" type="button" id="clearSearch">
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-lg-2 col-md-3">
+                <label class="form-label fw-semibold">Category</label>
+                <select class="form-select" id="categoryFilter">
+                  <option value="">All Categories</option>
+                  <option value="Dresses & Skirts">Dresses & Skirts</option>
+                  <option value="Tops & Blouses">Tops & Blouses</option>
+                  <option value="Activewear & Yoga Pants">Activewear</option>
+                  <option value="Lingerie & Sleepwear">Lingerie</option>
+                  <option value="Jackets & Coats">Jackets & Coats</option>
+                  <option value="Shoes & Accessories">Accessories</option>
+                </select>
+              </div>
+              
+              <div class="col-lg-2 col-md-3">
+                <label class="form-label fw-semibold">Stock Status</label>
+                <select class="form-select" id="stockFilter">
+                  <option value="">All Status</option>
+                  <option value="in">In Stock</option>
+                  <option value="low">Low Stock (≤ 10)</option>
+                  <option value="out">Out of Stock</option>
+                </select>
+              </div>
+              
+              <div class="col-lg-2 col-md-6">
+                <label class="form-label fw-semibold">Sort By</label>
+                <select class="form-select" id="sortBy">
+                  <option value="name">Name A-Z</option>
+                  <option value="name_desc">Name Z-A</option>
+                  <option value="created">Newest First</option>
+                  <option value="created_desc">Oldest First</option>
+                  <option value="stock">Stock: High to Low</option>
+                  <option value="stock_desc">Stock: Low to High</option>
+                </select>
+              </div>
+              
+              <div class="col-lg-2 col-md-6">
+                <label class="form-label fw-semibold">View Mode</label>
+                <div class="modern-view-toggle">
+                  <button type="button" class="view-btn active" data-view="grid" id="gridViewBtn" title="Grid View">
+                    <i class="fas fa-th"></i>
+                  </button>
+                  <button type="button" class="view-btn" data-view="list" id="listViewBtn" title="List View">
+                    <i class="fas fa-list"></i>
+                  </button>
+                  <button type="button" class="view-btn" data-view="table" id="tableViewBtn" title="Table View">
+                    <i class="fas fa-table"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Quick Filters -->
+            <div class="quick-filters mt-3">
+              <div class="d-flex flex-wrap gap-2 align-items-center">
+                <span class="text-muted me-2">Quick filters:</span>
+                <button class="quick-filter-btn active" data-filter="all">All Products</button>
+                <button class="quick-filter-btn" data-filter="low-stock">Low Stock</button>
+                <button class="quick-filter-btn" data-filter="out-of-stock">Out of Stock</button>
+                <button class="quick-filter-btn" data-filter="flash-sale">Flash Sale</button>
+                <button class="quick-filter-btn" data-filter="recent">Recently Added</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inventory Content -->
+        <div class="inventory-content">
+          <!-- Grid View -->
+          <div class="inventory-grid-view" id="gridView">
+            <div class="row g-4" id="inventoryGridContainer">
+              <!-- Products will be loaded dynamically -->
+            </div>
+          </div>
+          
+          <!-- List View -->
+          <div class="inventory-list-view" id="listView" style="display: none;">
+            <div id="inventoryListContainer">
+              <!-- Products will be loaded dynamically -->
+            </div>
+          </div>
+          
+          <!-- Table View -->
+          <div class="inventory-table-view" id="tableView" style="display: none;">
+            <div class="card modern-card">
+              <div class="card-header border-0 pb-0">
+                <div class="d-flex justify-content-between align-items-center">
+                  <h5 class="card-title mb-0">
+                    <i class="fas fa-table text-primary me-2"></i>Inventory Table
+                  </h5>
+                  <div class="table-controls">
+                    <span class="badge bg-primary" id="totalCount">0 products</span>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-hover modern-table" id="inventoryTable">
+                    <thead>
+                      <tr>
+                        <th class="table-header-sortable" data-sort="image">
+                          <i class="fas fa-image me-1"></i>Image
+                        </th>
+                        <th class="table-header-sortable" data-sort="name">
+                          <i class="fas fa-sort me-1"></i>Product Name
+                        </th>
+                        <th class="table-header-sortable" data-sort="category">
+                          <i class="fas fa-sort me-1"></i>Category
+                        </th>
+                        <th class="table-header-sortable" data-sort="variants">
+                          <i class="fas fa-sort me-1"></i>Variants
+                        </th>
+                        <th class="table-header-sortable" data-sort="stock">
+                          <i class="fas fa-sort me-1"></i>Stock
+                        </th>
+                        <th class="table-header-sortable" data-sort="price">
+                          <i class="fas fa-sort me-1"></i>Price Range
+                        </th>
+                        <th class="table-header-sortable" data-sort="status">
+                          <i class="fas fa-sort me-1"></i>Status
+                        </th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="inventoryTableBody">
+                      <!-- Products will be loaded dynamically -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Empty State -->
+          <div class="modern-empty-state" id="emptyState" style="display: none;">
+            <div class="empty-state-content">
+              <div class="empty-state-icon">
+                <i class="fas fa-box-open"></i>
+              </div>
+              <h4 class="empty-state-title">No products found</h4>
+              <p class="empty-state-text" id="emptyMessage">You haven't added any products yet.</p>
+              <a href="/templates/SellerDashboard/add_product.html" class="btn btn-primary btn-lg mt-3" style="background: linear-gradient(135deg, #FF2BAC 0%, #FF6BCE 100%); border: none; border-radius: 12px; padding: 1rem 2rem; font-weight: 600; box-shadow: 0 4px 20px rgba(255, 43, 172, 0.3);">
+                <i class="fas fa-plus me-2"></i>Add Your First Product
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Pagination -->
+        <div class="d-flex justify-content-between align-items-center mt-4">
+          <div class="results-info">
+            <span class="text-muted" id="paginationInfo">No products to display</span>
+          </div>
+          <nav aria-label="Inventory pagination">
+            <ul class="pagination pagination-rounded mb-0">
+              <li class="page-item disabled">
+                <a class="page-link" href="#" tabindex="-1" aria-disabled="true">
+                  <i class="fas fa-chevron-left"></i>
+                </a>
+              </li>
+              <li class="page-item active">
+                <a class="page-link" href="#">1</a>
+              </li>
+              <li class="page-item">
+                <a class="page-link" href="#">2</a>
+              </li>
+              <li class="page-item">
+                <a class="page-link" href="#">3</a>
+              </li>
+              <li class="page-item">
+                <a class="page-link" href="#">
+                  <i class="fas fa-chevron-right"></i>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Variant Details Modal -->
+  <div class="modal fade" id="variantModal" tabindex="-1" aria-labelledby="variantModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="variantModalLabel">Product Variants</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="variantDetails">
+            <!-- Variant details will be loaded here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Variant Modal -->
+  <div class="modal fade" id="editVariantModal" tabindex="-1" aria-labelledby="editVariantModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="editVariantModalLabel">Edit Variant</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="editVariantForm">
+            <input type="hidden" id="editVariantId" name="variant_id">
+            <div class="mb-3">
+              <label for="editStock" class="form-label">Stock Quantity</label>
+              <input type="number" class="form-control" id="editStock" name="stock" min="0" required>
+            </div>
+            <div class="mb-3">
+              <label for="editPrice" class="form-label">Price ($)</label>
+              <input type="number" class="form-control" id="editPrice" name="price" step="0.01" min="0" required>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius: 8px; padding: 0.5rem 1.5rem;">Cancel</button>
+          <button type="button" class="btn btn-primary" onclick="saveVariantChanges()" style="background: linear-gradient(135deg, #FF2BAC 0%, #FF6BCE 100%); border: none; border-radius: 8px; padding: 0.5rem 1.5rem; box-shadow: 0 4px 15px rgba(255, 43, 172, 0.3);">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/js/seller-dashboard.js"></script>
+  <script src="/static/js/inventory-management.js"></script>
+</body>
+</html>

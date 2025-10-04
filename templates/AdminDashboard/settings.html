@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="stylesheet" href="/static/css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <i class="fas fa-crown"></i>
+                    <span class="brand-text">Admin Panel</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">  
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="seller-applications.html" class="nav-item">
+                    <i class="fas fa-store"></i>
+                    <span class="nav-text">Seller Applications</span>
+                    <span class="nav-badge">12</span>
+                </a>
+                <a href="rider-applications.html" class="nav-item">
+                    <i class="fas fa-motorcycle"></i>
+                    <span class="nav-text">Rider Applications</span>
+                    <span class="nav-badge">8</span>
+                </a>
+                <a href="order-management.html" class="nav-item">
+                    <i class="fas fa-box"></i>
+                    <span class="nav-text">Order Management</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span class="nav-text">Reports</span>
+                </a>
+                <a href="settings.html" class="nav-item active">
+                    <i class="fas fa-cog"></i>
+                    <span class="nav-text">Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#logout" class="nav-item logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="nav-text">Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Top Bar -->
+            <header class="admin-topbar">
+                <div class="topbar-left">
+                    <button class="mobile-toggle" id="mobileToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search settings...">
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <button class="topbar-action">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-dot"></span>
+                    </button>
+                    <button class="topbar-action">
+                        <i class="fas fa-envelope"></i>
+                    </button>
+                    <div class="user-profile">
+                        <img src="/placeholder.svg?height=40&width=40" alt="Admin">
+                        <div class="user-info">
+                            <span class="user-name">Admin User</span>
+                            <span class="user-role">Administrator</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Settings Content -->
+            <div class="admin-content" id="adminContent">
+                <div class="page-header">
+                    <h1 class="page-title">Settings</h1>
+                    <p class="page-subtitle">Configure your admin preferences</p>
+                </div>
+
+                <!-- Settings Sections -->
+                <div style="display: grid; gap: 20px;">
+                    <!-- Profile Settings -->
+                    <div class="data-card">
+                        <h2 class="card-title" style="margin-bottom: 20px;">Profile Settings</h2>
+                        <div style="display: grid; gap: 20px;">
+                            <div style="display: grid; grid-template-columns: 200px 1fr; gap: 15px; align-items: center;">
+                                <label style="font-weight: 600; color: var(--gray-700);">Profile Picture</label>
+                                <div style="display: flex; align-items: center; gap: 15px;">
+                                    <img src="/placeholder.svg?height=60&width=60" alt="Profile" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover;">
+                                    <button class="btn-secondary">Change Photo</button>
+                                </div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 200px 1fr; gap: 15px; align-items: center;">
+                                <label style="font-weight: 600; color: var(--gray-700);">Full Name</label>
+                                <input type="text" value="Admin User" style="padding: 10px 15px; border: 1px solid var(--gray-300); border-radius: 8px; background: white;">
+                            </div>
+                            <div style="display: grid; grid-template-columns: 200px 1fr; gap: 15px; align-items: center;">
+                                <label style="font-weight: 600; color: var(--gray-700);">Email</label>
+                                <input type="email" value="admin@example.com" style="padding: 10px 15px; border: 1px solid var(--gray-300); border-radius: 8px; background: white;">
+                            </div>
+                            <div style="display: grid; grid-template-columns: 200px 1fr; gap: 15px; align-items: center;">
+                                <label style="font-weight: 600; color: var(--gray-700);">Phone</label>
+                                <input type="tel" value="+1 234 567 8900" style="padding: 10px 15px; border: 1px solid var(--gray-300); border-radius: 8px; background: white;">
+                            </div>
+                            <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;">
+                                <button class="btn-secondary">Cancel</button>
+                                <button class="btn-secondary" style="background: var(--brand-gradient); color: white; border: none;">Save Changes</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security Settings -->
+                    <div class="data-card">
+                        <h2 class="card-title" style="margin-bottom: 20px;">Security Settings</h2>
+                        <div style="display: grid; gap: 20px;">
+                            <div style="display: grid; grid-template-columns: 200px 1fr; gap: 15px; align-items: center;">
+                                <label style="font-weight: 600; color: var(--gray-700);">Current Password</label>
+                                <input type="password" placeholder="Enter current password" style="padding: 10px 15px; border: 1px solid var(--gray-300); border-radius: 8px; background: white;">
+                            </div>
+                            <div style="display: grid; grid-template-columns: 200px 1fr; gap: 15px; align-items: center;">
+                                <label style="font-weight: 600; color: var(--gray-700);">New Password</label>
+                                <input type="password" placeholder="Enter new password" style="padding: 10px 15px; border: 1px solid var(--gray-300); border-radius: 8px; background: white;">
+                            </div>
+                            <div style="display: grid; grid-template-columns: 200px 1fr; gap: 15px; align-items: center;">
+                                <label style="font-weight: 600; color: var(--gray-700);">Confirm Password</label>
+                                <input type="password" placeholder="Confirm new password" style="padding: 10px 15px; border: 1px solid var(--gray-300); border-radius: 8px; background: white;">
+                            </div>
+                            <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;">
+                                <button class="btn-secondary" style="background: var(--brand-gradient); color: white; border: none;">Update Password</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notification Settings -->
+                    <div class="data-card">
+                        <h2 class="card-title" style="margin-bottom: 20px;">Notification Settings</h2>
+                        <div style="display: grid; gap: 15px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--bg-light); border-radius: 8px;">
+                                <div>
+                                    <h4 style="margin: 0 0 5px 0; color: var(--gray-800);">Email Notifications</h4>
+                                    <p style="margin: 0; font-size: 0.875rem; color: var(--gray-600);">Receive email updates about new orders and applications</p>
+                                </div>
+                                <label style="position: relative; display: inline-block; width: 50px; height: 24px;">
+                                    <input type="checkbox" checked style="opacity: 0; width: 0; height: 0;">
+                                    <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: var(--brand-gradient); border-radius: 24px; transition: 0.3s;"></span>
+                                </label>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--bg-light); border-radius: 8px;">
+                                <div>
+                                    <h4 style="margin: 0 0 5px 0; color: var(--gray-800);">Push Notifications</h4>
+                                    <p style="margin: 0; font-size: 0.875rem; color: var(--gray-600);">Get push notifications for urgent updates</p>
+                                </div>
+                                <label style="position: relative; display: inline-block; width: 50px; height: 24px;">
+                                    <input type="checkbox" checked style="opacity: 0; width: 0; height: 0;">
+                                    <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: var(--brand-gradient); border-radius: 24px; transition: 0.3s;"></span>
+                                </label>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--bg-light); border-radius: 8px;">
+                                <div>
+                                    <h4 style="margin: 0 0 5px 0; color: var(--gray-800);">SMS Notifications</h4>
+                                    <p style="margin: 0; font-size: 0.875rem; color: var(--gray-600);">Receive text messages for critical alerts</p>
+                                </div>
+                                <label style="position: relative; display: inline-block; width: 50px; height: 24px;">
+                                    <input type="checkbox" style="opacity: 0; width: 0; height: 0;">
+                                    <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: var(--gray-300); border-radius: 24px; transition: 0.3s;"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- System Settings -->
+                    <div class="data-card">
+                        <h2 class="card-title" style="margin-bottom: 20px;">System Settings</h2>
+                        <div style="display: grid; gap: 20px;">
+                            <div style="display: grid; grid-template-columns: 200px 1fr; gap: 15px; align-items: center;">
+                                <label style="font-weight: 600; color: var(--gray-700);">Language</label>
+                                <select style="padding: 10px 15px; border: 1px solid var(--gray-300); border-radius: 8px; background: white;">
+                                    <option>English</option>
+                                    <option>Spanish</option>
+                                    <option>French</option>
+                                    <option>German</option>
+                                </select>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 200px 1fr; gap: 15px; align-items: center;">
+                                <label style="font-weight: 600; color: var(--gray-700);">Timezone</label>
+                                <select style="padding: 10px 15px; border: 1px solid var(--gray-300); border-radius: 8px; background: white;">
+                                    <option>UTC-5 (Eastern Time)</option>
+                                    <option>UTC-6 (Central Time)</option>
+                                    <option>UTC-7 (Mountain Time)</option>
+                                    <option>UTC-8 (Pacific Time)</option>
+                                </select>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 200px 1fr; gap: 15px; align-items: center;">
+                                <label style="font-weight: 600; color: var(--gray-700);">Date Format</label>
+                                <select style="padding: 10px 15px; border: 1px solid var(--gray-300); border-radius: 8px; background: white;">
+                                    <option>MM/DD/YYYY</option>
+                                    <option>DD/MM/YYYY</option>
+                                    <option>YYYY-MM-DD</option>
+                                </select>
+                            </div>
+                            <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;">
+                                <button class="btn-secondary" style="background: var(--brand-gradient); color: white; border: none;">Save Settings</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

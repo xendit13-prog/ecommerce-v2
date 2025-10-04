@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rider Dashboard - Bella Fashion</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-dark: #7f1330;
+      --primary-light: #ffc6bf;
+      --secondary-dark: #003744;
+      --accent-coral: #fe8982;
+      --accent-cream: #fffee3;
+      --accent-pink: #b72552;
+      --white: #ffffff;
+      --gray-100: #f8f9fa;
+      --gray-200: #e9ecef;
+      --gray-600: #6c757d;
+      --shadow-sm: 0 2px 4px rgba(0,0,0,.1);
+      --shadow-md: 0 4px 12px rgba(0,0,0,.15);
+      --transition-normal: 0.3s ease;
+      --transition-fast: 0.2s ease;
+      --spacing-lg: 2rem;
+      --spacing-sm: 1rem;
+      --spacing-xs: 0.5rem;
+    }
+    body { background: var(--gray-100); font-family: 'Inter', sans-serif; }
+    .main-header { background: linear-gradient(135deg, var(--white) 0%, var(--accent-cream) 100%); box-shadow: var(--shadow-sm); position: sticky; top:0; z-index: 1000; backdrop-filter: blur(10px); }
+    .navbar { padding: 1rem 0; }
+    .brand-name { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--primary-dark); text-decoration: none; }
+    .dashboard-header { background: linear-gradient(135deg, var(--accent-cream), var(--primary-light)); border-bottom: 1px solid var(--gray-200); padding: 2rem 0; }
+    .dashboard-header h1 { color: var(--primary-dark); font-family: 'Playfair Display', serif; }
+    .card { border: none; box-shadow: var(--shadow-sm); border-radius: 12px; }
+    .card h5 { color: var(--primary-dark); }
+    .quick-actions .btn { border-radius: 10px; }
+    .header-divider { display: flex; align-items: center; gap: 4px; margin: 0 var(--spacing-lg); }
+    .header-divider span { width: 4px; height: 4px; background: var(--primary-dark); border-radius: 50%; opacity: 0.3; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+    .header-actions { display: flex; align-items: center; gap: var(--spacing-sm); }
+    .search-wrapper { position: relative; display: flex; align-items: center; }
+    .search-input { border: 2px solid var(--gray-200); border-radius: 25px; padding: 0.5rem 2.5rem 0.5rem 1rem; width: 250px; font-size: 0.9rem; transition: var(--transition-normal); background: var(--white); }
+    .search-input:focus { outline: none; border-color: var(--accent-coral); box-shadow: 0 0 0 3px rgba(254, 137, 130, 0.1); width: 300px; }
+    .search-icon { position: absolute; right: 1rem; color: var(--gray-500); pointer-events: none; }
+    .action-btn { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--white); color: var(--gray-700); text-decoration: none; transition: var(--transition-normal); border: 2px solid var(--gray-200); position: relative; font-size: 1.1rem; }
+    .action-btn:hover { background: var(--primary-dark); color: var(--white); border-color: var(--primary-dark); transform: translateY(-2px); }
+    .cart-count { position: absolute; top: -8px; right: -8px; background: var(--accent-coral); color: var(--white); border-radius: 50%; width: 20px; height: 20px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+    .navbar-toggler { border: none; padding: 0.25rem 0.5rem; background: var(--white); border-radius: 8px; box-shadow: var(--shadow-sm); }
+    .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23495057' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='m4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); width: 1.5em; height: 1.5em; }
+    .dropdown-menu { border: none; box-shadow: var(--shadow-md); border-radius: 12px; padding: var(--spacing-sm); margin-top: var(--spacing-xs); background: var(--white); }
+    .dropdown-item { padding: var(--spacing-xs) var(--spacing-sm); border-radius: 8px; transition: var(--transition-fast); color: var(--gray-700); }
+    .dropdown-item:hover { background: var(--primary-light); color: var(--primary-dark); transform: translateX(4px); }
+
+    /* Status badges */
+    .status-badge { padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 500; }
+    .status-pending { background: #fff3cd; color: #856404; }
+    .status-assigned { background: #d1ecf1; color: #0c5460; }
+    .status-picked_up { background: #cce5ff; color: #004085; }
+    .status-delivered { background: #d1e7dd; color: #0f5132; }
+    .status-cancelled { background: #f8d7da; color: #721c24; }
+    
+    /* Delivery cards */
+    .delivery-card { border-left: 4px solid var(--accent-coral); }
+    .delivery-card.available { border-left-color: #28a745; }
+    .delivery-card.assigned { border-left-color: #17a2b8; }
+    .delivery-card.picked-up { border-left-color: #007bff; }
+  </style>
+</head>
+<body>
+  <header class="main-header">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="index.html"><span class="brand-name">Bella Fashion</span></a>
+        
+        <div class="header-divider d-none d-lg-block">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="market.html">Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Pages</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#categories">Categories</a></li>
+                <li><a class="dropdown-item" href="#sale">Flash Sale</a></li>
+                <li><a class="dropdown-item" href="#contact">Contact</a></li>
+              </ul>
+            </li>
+          </ul>
+          
+          <div class="header-actions">
+            <div class="search-wrapper">
+              <i class="fas fa-search search-icon"></i>
+              <input type="text" class="search-input" placeholder="Search products...">
+            </div>
+
+            <a href="cart.html" class="action-btn cart-btn">
+              <i class="fas fa-shopping-bag"></i>
+              <span class="cart-count">0</span>
+            </a>
+
+            <!-- User menu -->
+            <div id="authLinks" class="dropdown d-inline-block ms-3"></div>
+            
+            <!-- Role-based Dropdown -->
+            <div class="dropdown d-inline-block ms-2" id="roleDropdown">
+              <a class="action-btn" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fas fa-th-large"></i>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end" id="roleDropdownMenu">
+                <li><a class="dropdown-item" href="rider-dashboard.html"><i class="fas fa-bicycle me-2"></i>Rider Dashboard</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <section class="dashboard-header">
+    <div class="container">
+      <h1 class="mb-1">Rider Dashboard</h1>
+      <p class="text-muted">Manage deliveries and track your earnings.</p>
+    </div>
+  </section>
+
+  <main class="container my-4">
+    <!-- Stats Row -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-3">
+        <div class="card p-3">
+          <h6 class="text-muted mb-1">Active Deliveries</h6>
+          <div class="fs-3 fw-bold text-info" id="statActive">0</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card p-3">
+          <h6 class="text-muted mb-1">Completed Today</h6>
+          <div class="fs-3 fw-bold text-success" id="statCompleted">0</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card p-3">
+          <h6 class="text-muted mb-1">Earnings Today</h6>
+          <div class="fs-3 fw-bold text-warning" id="statEarnings">$0.00</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card p-3">
+          <h6 class="text-muted mb-1">Average Rating</h6>
+          <div class="fs-3 fw-bold" id="statRating">5.0 ⭐</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card p-3 mb-4">
+      <h5 class="mb-3">Quick Actions</h5>
+      <div class="quick-actions d-flex flex-wrap gap-2">
+        <button class="btn btn-success" id="viewAvailableBtn">
+          <i class="fas fa-search me-2"></i>Find Available Deliveries
+        </button>
+        <button class="btn btn-info" id="viewAssignedBtn">
+          <i class="fas fa-route me-2"></i>My Active Deliveries
+        </button>
+        <button class="btn btn-outline-secondary" id="viewHistoryBtn">
+          <i class="fas fa-history me-2"></i>Delivery History
+        </button>
+        <button class="btn btn-outline-secondary" id="refreshDeliveriesBtn">
+          <i class="fas fa-sync-alt me-2"></i>Refresh
+        </button>
+      </div>
+    </div>
+
+    <!-- Available Deliveries Section -->
+    <div class="card p-3 mb-3" id="availableDeliveriesCard" style="display:none;">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">Available Deliveries</h5>
+        <span class="badge bg-success" id="availableCount">0</span>
+      </div>
+      <div id="availableDeliveriesList">
+        <!-- Available deliveries will be loaded here -->
+      </div>
+    </div>
+
+    <!-- Active Deliveries Section -->
+    <div class="card p-3 mb-3" id="activeDeliveriesCard" style="display:none;">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">My Active Deliveries</h5>
+        <span class="badge bg-info" id="activeCount">0</span>
+      </div>
+      <div id="activeDeliveriesList">
+        <!-- Active deliveries will be loaded here -->
+      </div>
+    </div>
+
+    <!-- Delivery History Section -->
+    <div class="card p-3 mb-3" id="historyDeliveriesCard" style="display:none;">
+      <h5 class="mb-3">Delivery History</h5>
+      <div class="table-responsive">
+        <table class="table table-striped" id="historyTable">
+          <thead>
+            <tr>
+              <th>Order #</th>
+              <th>Customer</th>
+              <th>Address</th>
+              <th>Fee</th>
+              <th>Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- History rows will be loaded here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Delivery Details Modal -->
+    <div class="modal fade" id="deliveryModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Delivery Details</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body" id="deliveryModalBody">
+            <!-- Delivery details will be loaded here -->
+          </div>
+          <div class="modal-footer" id="deliveryModalFooter">
+            <!-- Action buttons will be added here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function(){
+      const ui = localStorage.getItem('user_info') || localStorage.getItem('loggedInUser');
+      const token = localStorage.getItem('jwt_token');
+      const authLinks = document.getElementById('authLinks');
+      let user = null;
+
+      try { if (ui) user = JSON.parse(ui); } catch (e) {
+        user = ui ? { name: ui.split("@")[0], email: ui } : null;
+      }
+
+      if (!user || !token) {
+        authLinks.innerHTML = `
+          <a href="login.html" class="action-btn user-btn">
+            <i class="fas fa-user"></i>
+          </a>`;
+        return;
+      }
+
+      // Enforce rider role
+      if (user.role !== 'rider') {
+        if (user.role === 'seller') window.location.href = 'seller-dashboard.html';
+        else if (user.role === 'admin') window.location.href = 'admin-dashboard.html';
+        else window.location.href = 'index.html';
+        return;
+      }
+
+      // Show user dropdown
+      const userName = user.name || user.email.split("@")[0];
+      authLinks.innerHTML = `
+        <a class="action-btn dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+          <i class="fas fa-user me-1"></i> ${userName}
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+          <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user-circle me-2"></i>Profile</a></li>
+          <li><a class="dropdown-item" href="orders.html"><i class="fas fa-box me-2"></i>My Orders</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+        </ul>
+      `;
+
+      // Logout handler
+      document.addEventListener("click", (e) => {
+        if (e.target.id === "logoutBtn") {
+          localStorage.removeItem("loggedInUser");
+          localStorage.removeItem("user_info");
+          localStorage.removeItem("jwt_token");
+          window.location.href = 'login.html';
+        }
+      });
+
+      // Quick action button handlers
+      document.getElementById('viewAvailableBtn').addEventListener('click', () => showSection('available'));
+      document.getElementById('viewAssignedBtn').addEventListener('click', () => showSection('assigned'));
+      document.getElementById('viewHistoryBtn').addEventListener('click', () => showSection('history'));
+      document.getElementById('refreshDeliveriesBtn').addEventListener('click', () => {
+        loadDeliveries();
+        updateStats();
+      });
+
+      // Load initial data
+      updateStats();
+      loadDeliveries();
+      
+      // Auto-refresh every 30 seconds
+      setInterval(() => {
+        loadDeliveries();
+        updateStats();
+      }, 30000);
+
+      function showSection(section) {
+        // Hide all sections
+        document.getElementById('availableDeliveriesCard').style.display = 'none';
+        document.getElementById('activeDeliveriesCard').style.display = 'none';
+        document.getElementById('historyDeliveriesCard').style.display = 'none';
+        
+        // Show selected section
+        if (section === 'available') {
+          document.getElementById('availableDeliveriesCard').style.display = 'block';
+          loadAvailableDeliveries();
+        } else if (section === 'assigned') {
+          document.getElementById('activeDeliveriesCard').style.display = 'block';
+          loadActiveDeliveries();
+        } else if (section === 'history') {
+          document.getElementById('historyDeliveriesCard').style.display = 'block';
+          loadDeliveryHistory();
+        }
+      }
+
+      async function updateStats() {
+        // Demo stats - in real app these would come from API
+        try {
+          const response = await fetch('/api/rider/deliveries?status=assigned', {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          
+          if (response.ok) {
+            const data = await response.json();
+            const activeDeliveries = data.deliveries || [];
+            document.getElementById('statActive').textContent = activeDeliveries.length;
+          }
+        } catch (error) {
+          console.error('Error loading stats:', error);
+        }
+        
+        // Set demo values for other stats
+        document.getElementById('statCompleted').textContent = localStorage.getItem('rider_completed_today') || '3';
+        document.getElementById('statEarnings').textContent = '$' + (localStorage.getItem('rider_earnings_today') || '42.50');
+        document.getElementById('statRating').textContent = (localStorage.getItem('rider_rating') || '4.8') + ' ⭐';
+      }
+
+      async function loadDeliveries() {
+        await Promise.all([
+          loadAvailableDeliveries(),
+          loadActiveDeliveries()
+        ]);
+      }
+
+      async function loadAvailableDeliveries() {
+        const container = document.getElementById('availableDeliveriesList');
+        const countBadge = document.getElementById('availableCount');
+        
+        container.innerHTML = '<div class="text-center py-3"><i class="fas fa-spinner fa-spin"></i> Loading...</div>';
+        
+        try {
+          const response = await fetch('/api/rider/deliveries?status=available', {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          
+          if (!response.ok) throw new Error('Failed to load deliveries');
+          
+          const data = await response.json();
+          const deliveries = data.deliveries || [];
+          
+          countBadge.textContent = deliveries.length;
+          
+          if (deliveries.length === 0) {
+            container.innerHTML = '<div class="text-center py-4 text-muted">No available deliveries at the moment.</div>';
+            return;
+          }
+          
+          container.innerHTML = deliveries.map(delivery => `
+            <div class="delivery-card card mb-3 available">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-8">
+                    <h6 class="card-title">Order #${escapeHtml(delivery.order_number)}</h6>
+                    <p class="mb-1"><strong>Customer:</strong> ${escapeHtml(delivery.customer_name || 'N/A')}</p>
+                    <p class="mb-1"><strong>Address:</strong> ${escapeHtml(delivery.delivery_address || 'N/A')}</p>
+                    <p class="mb-1"><strong>Distance:</strong> ${escapeHtml(delivery.distance || 'N/A')}</p>
+                  </div>
+                  <div class="col-md-4 text-end">
+                    <div class="mb-2">
+                      <span class="fw-bold text-success">${Number(delivery.delivery_fee || 0).toFixed(2)}</span>
+                      <br><small class="text-muted">Delivery Fee</small>
+                    </div>
+                    <button class="btn btn-success btn-sm accept-delivery-btn" data-id="${delivery.id}">
+                      <i class="fas fa-check me-1"></i>Accept
+                    </button>
+                    <button class="btn btn-outline-info btn-sm ms-1 view-delivery-btn" data-delivery='${JSON.stringify(delivery)}'>
+                      <i class="fas fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `).join('');
+          
+          // Wire accept buttons
+          document.querySelectorAll('.accept-delivery-btn').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+              const deliveryId = e.target.dataset.id;
+              await acceptDelivery(deliveryId);
+            });
+          });
+          
+          // Wire view buttons
+          document.querySelectorAll('.view-delivery-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              const delivery = JSON.parse(e.target.dataset.delivery);
+              showDeliveryDetails(delivery, 'available');
+            });
+          });
+          
+        } catch (error) {
+          console.error('Error loading available deliveries:', error);
+          container.innerHTML = '<div class="text-center py-4 text-danger">Error loading deliveries.</div>';
+        }
+      }
+
+      async function loadActiveDeliveries() {
+        const container = document.getElementById('activeDeliveriesList');
+        const countBadge = document.getElementById('activeCount');
+        
+        container.innerHTML = '<div class="text-center py-3"><i class="fas fa-spinner fa-spin"></i> Loading...</div>';
+        
+        try {
+          const response = await fetch('/api/rider/deliveries?status=assigned', {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          
+          if (!response.ok) throw new Error('Failed to load deliveries');
+          
+          const data = await response.json();
+          const deliveries = data.deliveries || [];
+          
+          countBadge.textContent = deliveries.length;
+          
+          if (deliveries.length === 0) {
+            container.innerHTML = '<div class="text-center py-4 text-muted">No active deliveries assigned to you.</div>';
+            return;
+          }
+          
+          container.innerHTML = deliveries.map(delivery => {
+            const statusClass = `status-${delivery.status}`;
+            return `
+              <div class="delivery-card card mb-3 ${delivery.status}">
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-md-8">
+                      <h6 class="card-title">Order #${escapeHtml(delivery.order_number)}</h6>
+                      <p class="mb-1"><strong>Customer:</strong> ${escapeHtml(delivery.customer_name || 'N/A')}</p>
+                      <p class="mb-1"><strong>Phone:</strong> ${escapeHtml(delivery.customer_phone || 'N/A')}</p>
+                      <p class="mb-1"><strong>Address:</strong> ${escapeHtml(delivery.delivery_address || 'N/A')}</p>
+                      <p class="mb-1"><span class="status-badge ${statusClass}">${escapeHtml(delivery.status)}</span></p>
+                    </div>
+                    <div class="col-md-4 text-end">
+                      <div class="mb-2">
+                        <span class="fw-bold">${Number(delivery.delivery_fee || 0).toFixed(2)}</span>
+                        <br><small class="text-muted">Delivery Fee</small>
+                      </div>
+                      <button class="btn btn-info btn-sm view-delivery-btn" data-delivery='${JSON.stringify(delivery)}'>
+                        <i class="fas fa-eye me-1"></i>Manage
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+          
+          // Wire manage buttons
+          document.querySelectorAll('.view-delivery-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              const delivery = JSON.parse(e.target.dataset.delivery);
+              showDeliveryDetails(delivery, 'active');
+            });
+          });
+          
+        } catch (error) {
+          console.error('Error loading active deliveries:', error);
+          container.innerHTML = '<div class="text-center py-4 text-danger">Error loading deliveries.</div>';
+        }
+      }
+
+      async function loadDeliveryHistory() {
+        const tbody = document.querySelector('#historyTable tbody');
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center py-3"><i class="fas fa-spinner fa-spin"></i> Loading...</td></tr>';
+        
+        try {
+          const response = await fetch('/api/rider/deliveries?status=delivered', {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          
+          if (!response.ok) throw new Error('Failed to load history');
+          
+          const data = await response.json();
+          const deliveries = data.deliveries || [];
+          
+          if (deliveries.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted">No delivery history yet.</td></tr>';
+            return;
+          }
+          
+          tbody.innerHTML = deliveries.map(delivery => `
+            <tr>
+              <td>${escapeHtml(delivery.order_number)}</td>
+              <td>${escapeHtml(delivery.customer_name || 'N/A')}</td>
+              <td style="max-width:200px;" title="${escapeHtml(delivery.delivery_address || 'N/A')}">
+                ${escapeHtml((delivery.delivery_address || 'N/A').substring(0, 50))}${delivery.delivery_address && delivery.delivery_address.length > 50 ? '...' : ''}
+              </td>
+              <td>${Number(delivery.delivery_fee || 0).toFixed(2)}</td>
+              <td><span class="status-badge status-delivered">delivered</span></td>
+              <td>${delivery.created_at ? new Date(delivery.created_at).toLocaleDateString() : 'N/A'}</td>
+            </tr>
+          `).join('');
+          
+        } catch (error) {
+          console.error('Error loading delivery history:', error);
+          tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-danger">Error loading history.</td></tr>';
+        }
+      }
+
+      async function acceptDelivery(deliveryId) {
+        try {
+          const response = await fetch(`/api/rider/deliveries/${deliveryId}/accept`, {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Content-Type': 'application/json'
+            }
+          });
+
+          if (response.ok) {
+            showToast('Delivery accepted successfully!', 'success');
+            loadDeliveries();
+            updateStats();
+          } else {
+            const error = await response.json();
+            throw new Error(error.error || 'Failed to accept delivery');
+          }
+        } catch (error) {
+          console.error('Error accepting delivery:', error);
+          showToast('Failed to accept delivery: ' + error.message, 'error');
+        }
+      }
+
+      async function updateDeliveryStatus(deliveryId, newStatus) {
+        try {
+          const response = await fetch(`/api/rider/deliveries/${deliveryId}/status`, {
+            method: 'PUT',
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ status: newStatus })
+          });
+
+          if (response.ok) {
+            showToast(`Delivery ${newStatus} successfully!`, 'success');
+            const modal = bootstrap.Modal.getInstance(document.getElementById('deliveryModal'));
+            if (modal) modal.hide();
+            loadDeliveries();
+            updateStats();
+          } else {
+            const error = await response.json();
+            throw new Error(error.error || 'Failed to update status');
+          }
+        } catch (error) {
+          console.error('Error updating delivery status:', error);
+          showToast('Failed to update status: ' + error.message, 'error');
+        }
+      }
+
+      function showDeliveryDetails(delivery, context) {
+        const modal = document.getElementById('deliveryModal');
+        const body = document.getElementById('deliveryModalBody');
+        const footer = document.getElementById('deliveryModalFooter');
+        
+        body.innerHTML = `
+          <div class="row g-3">
+            <div class="col-md-6">
+              <strong>Order Number:</strong><br>
+              ${escapeHtml(delivery.order_number)}
+            </div>
+            <div class="col-md-6">
+              <strong>Status:</strong><br>
+              <span class="status-badge status-${delivery.status}">${escapeHtml(delivery.status)}</span>
+            </div>
+            <div class="col-md-6">
+              <strong>Customer:</strong><br>
+              ${escapeHtml(delivery.customer_name || 'N/A')}<br>
+              <small class="text-muted">${escapeHtml(delivery.customer_email || '')}</small><br>
+              <small class="text-muted">${escapeHtml(delivery.customer_phone || '')}</small>
+            </div>
+            <div class="col-md-6">
+              <strong>Order Total:</strong><br>
+              ${Number(delivery.order_total || 0).toFixed(2)}
+            </div>
+            <div class="col-12">
+              <strong>Delivery Address:</strong><br>
+              ${escapeHtml(delivery.delivery_address || 'N/A')}
+            </div>
+            <div class="col-md-4">
+              <strong>Delivery Fee:</strong><br>
+              <span class="text-success fw-bold">${Number(delivery.delivery_fee || 0).toFixed(2)}</span>
+            </div>
+            <div class="col-md-4">
+              <strong>Distance:</strong><br>
+              ${escapeHtml(delivery.distance || 'N/A')}
+            </div>
+            <div class="col-md-4">
+              <strong>Est. Time:</strong><br>
+              ${escapeHtml(delivery.estimated_time || 'N/A')}
+            </div>
+          </div>
+        `;
+        
+        // Add action buttons based on context and status
+        let actionButtons = '<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>';
+        
+        if (context === 'available') {
+          actionButtons = `
+            <button class="btn btn-success" onclick="acceptDelivery(${delivery.id})">
+              <i class="fas fa-check me-2"></i>Accept Delivery
+            </button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          `;
+        } else if (context === 'active') {
+          if (delivery.status === 'assigned') {
+            actionButtons = `
+              <button class="btn btn-primary" onclick="updateDeliveryStatus(${delivery.id}, 'picked_up')">
+                <i class="fas fa-truck me-2"></i>Mark as Picked Up
+              </button>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            `;
+          } else if (delivery.status === 'picked_up') {
+            actionButtons = `
+              <button class="btn btn-success" onclick="updateDeliveryStatus(${delivery.id}, 'delivered')">
+                <i class="fas fa-check-circle me-2"></i>Mark as Delivered
+              </button>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            `;
+          } else {
+            actionButtons = '<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>';
+          }
+        }
+        
+        footer.innerHTML = actionButtons;
+        
+        const bsModal = new bootstrap.Modal(modal);
+        bsModal.show();
+      }
+
+      // Make functions global for onclick handlers
+      window.acceptDelivery = acceptDelivery;
+      window.updateDeliveryStatus = updateDeliveryStatus;
+
+      // Toast notification helper
+      function showToast(message, type = 'info') {
+        const colors = {
+          success: 'var(--accent-coral)',
+          error: 'var(--accent-pink)',
+          info: 'var(--primary-dark)'
+        };
+        
+        const toast = document.createElement('div');
+        toast.className = 'toast align-items-center text-white';
+        toast.style = `position:fixed;top:20px;right:20px;min-width:250px;z-index:1055;background:${colors[type]};border-radius:8px;`;
+        toast.innerHTML = `
+          <div class="d-flex">
+            <div class="toast-body">${message}</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+          </div>
+        `;
+        
+        document.body.appendChild(toast);
+        const bsToast = new bootstrap.Toast(toast, { delay: 4000 });
+        bsToast.show();
+        
+        toast.addEventListener('hidden.bs.toast', () => {
+          toast.remove();
+        });
+      }
+
+      // HTML escape helper
+      function escapeHtml(html) {
+        const text = document.createElement('textarea');
+        text.textContent = html;
+        return text.innerHTML;
+      }
+    });
+  </script>
+</body>
+</html>

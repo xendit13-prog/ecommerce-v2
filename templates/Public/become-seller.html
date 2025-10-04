@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Seller - Bella Fashion</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables for Color Palette */
+        :root {
+            --primary-dark: #7f1330;      /* Dark red/maroon */
+            --primary-light: #ffc6bf;     /* Light pink/peach */
+            --secondary-dark: #003744;    /* Dark blue/teal */
+            --accent-coral: #fe8982;      /* Coral/salmon */
+            --accent-cream: #fffee3;      /* Light cream/yellow */
+            --accent-pink: #b72552;       /* Bright pink/magenta */
+            
+            /* Additional colors for better design */
+            --white: #ffffff;
+            --black: #000000;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-400: #ced4da;
+            --gray-500: #adb5bd;
+            --gray-600: #6c757d;
+            --gray-700: #495057;
+            --gray-800: #343a40;
+            --gray-900: #212529;
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.2);
+            
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+            
+            /* Spacing */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            --spacing-xxl: 4rem;
+        }
+
+        body {
+            background-color: var(--gray-100);
+            font-family: 'Inter', sans-serif;
+            color: var(--gray-800);
+        }
+        .application-header {
+            background: linear-gradient(135deg, var(--accent-cream) 0%, var(--primary-light) 50%, var(--white) 100%);
+            padding: 3rem 0;
+            border-bottom: 1px solid var(--gray-200);
+            text-align: center;
+        }
+        .application-header h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-dark);
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .application-header p {
+            color: var(--gray-600);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .application-container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 40px;
+            background-color: var(--white);
+            border-radius: 15px;
+            box-shadow: var(--shadow-md);
+        }
+        .application-container h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-dark);
+            margin-bottom: 25px;
+            font-size: 2rem;
+            border-bottom: 2px solid var(--gray-200);
+            padding-bottom: 15px;
+        }
+        .form-label {
+            font-weight: 500;
+            color: var(--gray-700);
+            margin-bottom: 8px;
+        }
+        .form-control, .form-select, .form-check-input {
+            border-radius: 8px;
+            border: 1px solid var(--gray-300);
+            padding: 10px 15px;
+            font-size: 1rem;
+        }
+        .form-control:focus, .form-select:focus, .form-check-input:focus {
+            border-color: var(--accent-coral);
+            box-shadow: 0 0 0 0.25rem rgba(254, 137, 130, 0.25);
+        }
+        .btn-submit-application {
+            background: linear-gradient(45deg, var(--primary-dark), var(--accent-pink));
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            padding: 12px 25px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .btn-submit-application:hover {
+            background: linear-gradient(45deg, var(--accent-pink), var(--primary-dark));
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+        .alert-message {
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: 500;
+        }
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border-color: #c3e6cb;
+        }
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-color: #f5c6cb;
+        }
+        .form-check-label {
+            margin-left: 5px;
+        }
+        .category-checkboxes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .category-checkboxes .form-check {
+            flex: 0 0 auto;
+        }
+        .form-group-section {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed var(--gray-300);
+        }
+        .form-group-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        /* Header styles */
+        .main-header {
+            background: linear-gradient(135deg, var(--white) 0%, var(--accent-cream) 100%);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        .navbar {
+            padding: var(--spacing-sm) 0;
+            transition: var(--transition-normal);
+        }
+        .navbar-brand .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            text-decoration: none;
+            position: relative;
+        }
+        .navbar-brand .brand-name::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(45deg, var(--accent-coral), var(--accent-pink));
+            transition: var(--transition-normal);
+        }
+        .navbar-brand:hover .brand-name::after {
+            width: 100%;
+        }
+        .nav-link {
+            color: var(--gray-700) !important;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.9rem;
+            padding: 0.75rem 1.25rem !important;
+            position: relative;
+            transition: var(--transition-normal);
+        }
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(45deg, var(--accent-coral), var(--accent-pink));
+            transition: var(--transition-normal);
+            transform: translateX(-50%);
+        }
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-dark) !important;
+        }
+        .nav-link:hover::before,
+        .nav-link.active::before {
+            width: 80%;
+        }
+        .dropdown-menu {
+            border: none;
+            box-shadow: var(--shadow-md);
+            border-radius: 12px;
+            padding: var(--spacing-sm);
+            margin-top: var(--spacing-xs);
+            background: var(--white);
+        }
+        .dropdown-item {
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: 8px;
+            transition: var(--transition-fast);
+            color: var(--gray-700);
+        }
+        .dropdown-item:hover {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            transform: translateX(4px);
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--white);
+            color: var(--gray-700);
+            text-decoration: none;
+            transition: var(--transition-normal);
+            border: 2px solid var(--gray-200);
+            position: relative;
+            font-size: 1.1rem;
+        }
+        .action-btn:hover {
+            background: var(--primary-dark);
+            color: var(--white);
+            border-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent-coral);
+            color: var(--white);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Footer styles */
+        .main-footer {
+            background: var(--secondary-dark);
+            color: var(--white);
+            padding: var(--spacing-xxl) 0 var(--spacing-lg);
+        }
+        .footer-brand h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--accent-cream);
+        }
+        .footer-brand p {
+            opacity: 0.8;
+            margin-bottom: var(--spacing-lg);
+        }
+        .social-links {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition-normal);
+        }
+        .social-links a:hover {
+            background: var(--accent-coral);
+            transform: translateY(-2px);
+        }
+        .footer-links h4 {
+            font-size: 1.1rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--accent-cream);
+        }
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+        .footer-links a:hover {
+            color: var(--accent-coral);
+            transform: translateX(4px);
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: var(--spacing-xl);
+            padding-top: var(--spacing-lg);
+            text-align: center;
+        }
+        .footer-bottom p {
+            opacity: 0.8;
+            margin: 0;
+        }
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-sm);
+        }
+        .payment-methods img {
+            height: 25px;
+            border-radius: 4px;
+        }
+    </style>
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    const msgEl = document.getElementById('message');
+    const form = document.getElementById('sellerApplicationForm');
+
+    function showMessage(text, type='info') {
+        msgEl.style.display = 'block';
+        msgEl.className = 'alert alert-' + (type === 'error' ? 'danger' : type);
+        msgEl.textContent = text;
+        msgEl.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+
+    function getAuthToken() {
+        return localStorage.getItem('jwt_token') || localStorage.getItem('token') || localStorage.getItem('auth_token') || null;
+    }
+
+    // Block viewing if not authenticated (friendly prompt)
+    const token = getAuthToken();
+    const anyUser = localStorage.getItem('user_info') || localStorage.getItem('loggedInUser');
+    if (!token && !anyUser) {
+        if (confirm('Please login first to apply to become a seller. Do you want to log in now?')) {
+            window.location.href = 'login.html';
+            return;
+        }
+        window.location.href = 'index.html';
+        return;
+    }
+
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const submitBtn = document.getElementById('submitBtn');
+        submitBtn.disabled = true;
+
+        const payload = {
+            business_name: document.getElementById('businessName').value.trim(),
+            business_reg_number: document.getElementById('businessRegNumber').value.trim(),
+            tax_id: document.getElementById('taxId').value.trim(),
+            business_type: document.getElementById('businessType').value.trim(),
+            business_description: document.getElementById('businessDescription').value.trim(),
+            years_in_business: document.getElementById('yearsInBusiness').value,
+            business_email: document.getElementById('businessEmail').value.trim(),
+            business_phone: document.getElementById('businessPhone').value.trim(),
+            website: document.getElementById('website').value.trim(),
+            street_address: document.getElementById('streetAddress').value.trim(),
+            city: document.getElementById('city').value.trim(),
+            state: document.getElementById('state').value.trim(),
+            zip_code: document.getElementById('zipCode').value.trim(),
+            categories: (document.getElementById('categories').value || '').split(',').map(s => s.trim()).filter(Boolean)
+        };
+
+        const tokenToSend = getAuthToken();
+        if (!tokenToSend) {
+            showMessage('Please log in to submit application.', 'error');
+            setTimeout(()=> window.location.href = 'login.html', 1200);
+            return;
+        }
+
+        try {
+            const res = await fetch('/api/applications/seller', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + tokenToSend
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const body = await res.json().catch(()=>({error: 'Invalid response'}));
+            if (!res.ok) {
+                showMessage(body.error || 'Failed to submit application', 'error');
+                submitBtn.disabled = false;
+                return;
+            }
+
+            showMessage(body.message || 'Application submitted. Admin will review it.', 'success');
+            // Admin dashboard will display this application under pending applications.
+            setTimeout(()=> { window.location.href = 'index.html'; }, 1800);
+        } catch (err) {
+            console.error(err);
+            showMessage('Network error. Please try again.', 'error');
+            submitBtn.disabled = false;
+        }
+    });
+});
+</script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <span class="brand-name">Bella Fashion</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="market.html">Shop</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Pages</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#categories">Categories</a></li>
+                                <li><a class="dropdown-item" href="#sale">Flash Sale</a></li>
+                                <li><a class="dropdown-item" href="#contact">Contact</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    
+                    <div class="header-actions">
+                        <div class="search-wrapper">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" class="search-input" placeholder="Search products...">
+                        </div>
+                        
+                        <a href="cart.html" class="action-btn cart-btn">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                        
+                        <div id="authLinks" class="dropdown d-inline-block ms-3">
+                            <a href="login.html" class="action-btn user-btn" id="userIcon">
+                                <i class="fas fa-user"></i>
+                            </a>
+                        </div>
+                        
+                        <!-- Role-based Dropdown -->
+                        <div class="dropdown d-inline-block ms-2" id="roleDropdown">
+                            <a class="action-btn" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-th-large"></i>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" id="roleDropdownMenu">
+                                <!-- Content will be populated by JavaScript based on user role -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="application-header">
+        <div class="container">
+            <h1>Join Our Seller Community</h1>
+            <p>Partner with Bella Fashion and reach thousands of customers. Fill out the form below to start your application process.</p>
+        </div>
+    </section>
+
+    <div class="container application-container">
+        <form id="sellerApplicationForm">
+            <div class="form-group-section">
+                <h3>Business Information</h3>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="businessName" class="form-label">Business Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="businessName" required placeholder="e.g., My Fashion Boutique">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="businessRegNumber" class="form-label">Business Registration Number <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="businessRegNumber" required placeholder="e.g., 1234567890">
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="taxId" class="form-label">Tax ID (Optional)</label>
+                        <input type="text" class="form-control" id="taxId" placeholder="e.g., EIN, VAT ID">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="businessType" class="form-label">Type of Business</label>
+                        <input type="text" class="form-control" id="businessType" placeholder="e.g., Online Boutique, Handmade Crafts">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="businessDescription" class="form-label">Brief Business Description <span class="text-danger">*</span></label>
+                    <textarea class="form-control" id="businessDescription" rows="3" required placeholder="Tell us about your business, products, and unique selling points."></textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="yearsInBusiness" class="form-label">Years in Business</label>
+                    <input type="number" class="form-control" id="yearsInBusiness" min="0" placeholder="e.g., 5">
+                </div>
+            </div>
+
+            <div class="form-group-section">
+                <h3>Contact Information</h3>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="businessEmail" class="form-label">Business Email <span class="text-danger">*</span></label>
+                        <input type="email" class="form-control" id="businessEmail" required placeholder="e.g., info@myboutique.com">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="businessPhone" class="form-label">Business Phone <span class="text-danger">*</span></label>
+                        <input type="tel" class="form-control" id="businessPhone" required placeholder="e.g., +1 (555) 123-4567">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="website" class="form-label">Website/Social Media Link (Optional)</label>
+                    <input type="url" class="form-control" id="website" placeholder="e.g., https://www.myboutique.com or https://instagram.com/myboutique">
+                </div>
+            </div>
+
+            <div class="form-group-section">
+                <h3>Business Address</h3>
+                <div class="mb-3">
+                    <label for="streetAddress" class="form-label">Street Address <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="streetAddress" required placeholder="e.g., 123 Main St">
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label for="city" class="form-label">City <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="city" required placeholder="e.g., New York">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="state" class="form-label">State/Province <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="state" required placeholder="e.g., NY">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="zipCode" class="form-label">Zip/Postal Code <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="zipCode" required placeholder="e.g., 10001">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group-section">
+                <h3>Product Categories</h3>
+                <p class="text-muted">Select the main product categories you plan to sell on Bella Fashion.</p>
+                <div class="category-checkboxes">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="Dresses & Skirts" id="catDresses" name="categories">
+                        <label class="form-check-label" for="catDresses">Dresses & Skirts</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="Tops & Blouses" id="catTops" name="categories">
+                        <label class="form-check-label" for="catTops">Tops & Blouses</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="Activewear & Yoga Pants" id="catActivewear" name="categories">
+                        <label class="form-check-label" for="catActivewear">Activewear & Yoga Pants</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="Lingerie & Sleepwear" id="catLingerie" name="categories">
+                        <label class="form-check-label" for="catLingerie">Lingerie & Sleepwear</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="Jackets & Coats" id="catJackets" name="categories">
+                        <label class="form-check-label" for="catJackets">Jackets & Coats</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="Shoes & Accessories" id="catShoes" name="categories">
+                        <label class="form-check-label" for="catShoes">Shoes & Accessories</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="Jewelry" id="catJewelry" name="categories">
+                        <label class="form-check-label" for="catJewelry">Jewelry</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="Handbags" id="catHandbags" name="categories">
+                        <label class="form-check-label" for="catHandbags">Handbags</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="Other" id="catOther" name="categories">
+                        <label class="form-check-label" for="catOther">Other</label>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-submit-application">Submit Application</button>
+            <div id="responseMessage" class="alert-message" style="display: none;"></div>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="footer-brand">
+                        <h3>Bella Fashion</h3>
+                        <p>Elevating your style with premium women's fashion. Discover pieces that celebrate your unique beauty and confidence.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-pinterest"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <div class="footer-links">
+                        <h4>Shop</h4>
+                        <ul>
+                            <li><a href="#">New Arrivals</a></li>
+                            <li><a href="#">Dresses</a></li>
+                            <li><a href="#">Tops</a></li>
+                            <li><a href="#">Activewear</a></li>
+                            <li><a href="#">Sale</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <div class="footer-links">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Press</a></li>
+                            <li><a href="#">Blog</a></li>
+                            <li><a href="#">Sustainability</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <div class="footer-links">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">Size Guide</a></li>
+                            <li><a href="#">Returns</a></li>
+                            <li><a href="#">Shipping</a></li>
+                            <li><a href="#">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <div class="footer-links">
+                        <h4>Account</h4>
+                        <ul>
+                            <li><a href="login.html">My Account</a></li>
+                            <li><a href="#">Orders</a></li>
+                            <li><a href="#">Wishlist</a></li>
+                            <li><a href="#">Rewards</a></li>
+                            <li><a href="#">Gift Cards</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <p>&copy; 2025 Bella Fashion. All rights reserved.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="payment-methods">
+                            <img src="https://via.placeholder.com/40x25/003744/FFFFFF?text=VISA" alt="Visa">
+                            <img src="https://via.placeholder.com/40x25/003744/FFFFFF?text=MC" alt="Mastercard">
+                            <img src="https://via.placeholder.com/40x25/003744/FFFFFF?text=AMEX" alt="American Express">
+                            <img src="https://via.placeholder.com/40x25/003744/FFFFFF?text=PP" alt="PayPal">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="role-menu.js"></script>
+    <script>
+document.addEventListener("DOMContentLoaded", function() {
+    // Robust auth detection: check multiple possible localStorage keys
+    const userKeys = ['user_info', 'loggedInUser', 'logged_in_user', 'user'];
+    const tokenKeys = ['jwt_token', 'token', 'auth_token', 'authToken'];
+
+    let rawUser = null;
+    for (const k of userKeys) {
+        const v = localStorage.getItem(k);
+        if (v) { rawUser = v; break; }
+    }
+
+    let token = null;
+    for (const k of tokenKeys) {
+        const v = localStorage.getItem(k);
+        if (v) { token = v; break; }
+    }
+
+    let userInfo = null;
+    if (rawUser) {
+        try {
+            userInfo = JSON.parse(rawUser);
+        } catch (e) {
+            // rawUser might be just an email/name string — normalize to object
+            userInfo = { name: rawUser, email: rawUser };
+        }
+    }
+
+    // If neither a stored user nor any token exists, require login
+    if (!userInfo && !token) {
+        alert('Please log in to submit a seller application.');
+        window.location.href = 'login.html';
+        return;
+    }
+
+    const roleDropdownMenu = document.getElementById("roleDropdownMenu");
+
+    // If we have a minimal user object, use it; else try to populate from token/server later
+    if (userInfo && userInfo.role === 'seller') {
+        window.location.href = 'seller-dashboard.html';
+        return;
+    }
+
+    // Populate role dropdown based on user role (defensive: may not have role)
+    if (userInfo && userInfo.role === 'seller') {
+        roleDropdownMenu.innerHTML = `
+            <li><a class="dropdown-item" href="seller-dashboard.html"><i class="fas fa-store me-2"></i>Seller Dashboard</a></li>
+        `;
+    } else if (userInfo && userInfo.role === 'rider') {
+        roleDropdownMenu.innerHTML = `
+            <li><a class="dropdown-item" href="rider-dashboard.html"><i class="fas fa-bicycle me-2"></i>Rider Dashboard</a></li>
+        `;
+    } else {
+        roleDropdownMenu.innerHTML = `
+            <li><a class="dropdown-item" href="become-seller.html"><i class="fas fa-user-plus me-2"></i>Become a Seller</a></li>
+            <li><a class="dropdown-item" href="become-rider.html"><i class="fas fa-motorcycle me-2"></i>Become a Rider</a></li>
+        `;
+    }
+
+    // Populate header with logged-in user if available
+    const authLinks = document.getElementById("authLinks");
+    if (authLinks) {
+        if (userInfo) {
+            const displayName = userInfo.name || (userInfo.email || '').split("@")[0] || 'User';
+            authLinks.innerHTML = `
+                <div class="dropdown">
+                    <a class="nav-link dropdown-toggle fw-semibold" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                        Hi, ${displayName}
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                        <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user-circle me-2"></i>Profile</a></li>
+                        <li><a class="dropdown-item" href="orders.html"><i class="fas fa-box me-2"></i>My Orders</a></li>
+                        <li><a class="dropdown-item" href="become-seller.html"><i class="fas fa-store me-2"></i>Become a Seller</a></li>
+                        <li><a class="dropdown-item" href="become-rider.html"><i class="fas fa-bicycle me-2"></i>Become a Rider</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                    </ul>
+                </div>
+            `;
+
+            const logoutBtn = document.getElementById("logoutBtn");
+            if (logoutBtn) {
+                logoutBtn.addEventListener("click", function(e) {
+                    e.preventDefault();
+                    // remove common keys
+                    [...userKeys, ...tokenKeys, 'loggedInUser', 'user_info'].forEach(k => localStorage.removeItem(k));
+                    window.location.href = "login.html";
+                });
+            }
+        } else {
+            // no structured user but token exists — show minimal auth link
+            authLinks.innerHTML = `<a href="profile.html" class="action-btn user-btn"><i class="fas fa-user"></i></a>`;
+        }
+    }
+
+    // Handle form submission
+    const sellerApplicationForm = document.getElementById('sellerApplicationForm');
+    const responseMessage = document.getElementById('responseMessage');
+
+    sellerApplicationForm.addEventListener('submit', async function(event) {
+        event.preventDefault();
+
+        const formData = {
+            business_name: document.getElementById('businessName').value,
+            business_reg_number: document.getElementById('businessRegNumber').value,
+            tax_id: document.getElementById('taxId').value,
+            business_type: document.getElementById('businessType').value,
+            business_description: document.getElementById('businessDescription').value,
+            years_in_business: document.getElementById('yearsInBusiness').value,
+            business_email: document.getElementById('businessEmail').value,
+            business_phone: document.getElementById('businessPhone').value,
+            website: document.getElementById('website').value,
+            street_address: document.getElementById('streetAddress').value,
+            city: document.getElementById('city').value,
+            state: document.getElementById('state').value,
+            zip_code: document.getElementById('zipCode').value,
+            categories: Array.from(document.querySelectorAll('input[name="categories"]:checked')).map(cb => cb.value)
+        };
+
+        if (!formData.business_name || !formData.business_reg_number || !formData.business_description || 
+            !formData.business_email || !formData.business_phone || !formData.street_address || 
+            !formData.city || !formData.state || !formData.zip_code) {
+            displayMessage('Please fill in all required fields.', 'danger');
+            return;
+        }
+
+        try {
+            // try to use token if available
+            const tokenToSend = token || localStorage.getItem('jwt_token') || localStorage.getItem('token');
+            const response = await fetch('/api/applications/seller', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...(tokenToSend ? { 'Authorization': `Bearer ${tokenToSend}` } : {})
+                },
+                body: JSON.stringify(formData)
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                displayMessage(result.message || 'Application submitted successfully! You will be redirected to the home page.', 'success');
+                sellerApplicationForm.reset();
+                setTimeout(() => window.location.href = 'index.html', 3000);
+            } else {
+                displayMessage(result.error || 'Failed to submit application. Please try again.', 'danger');
+            }
+        } catch (error) {
+            console.error('Error submitting seller application:', error);
+            displayMessage('Network error occurred. Please check your connection and try again.', 'danger');
+        }
+    });
+
+    function displayMessage(message, type) {
+        responseMessage.textContent = message;
+        responseMessage.className = `alert-message alert-${type}`;
+        responseMessage.style.display = 'block';
+        responseMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+});
+</script>
+</body>
+</html>

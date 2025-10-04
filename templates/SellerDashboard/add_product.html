@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Product - Bella Fashion</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <link rel="stylesheet" href="/static/css/admin.css">
+  <link rel="stylesheet" href="/static/css/seller-dashboard.css">
+  <style>
+    /* Additional component tweaks specific to Add Product page */
+    .data-card { background: var(--container-bg); border: 1px solid var(--border-color); border-radius: 16px; }
+    .step-indicator { margin-bottom: 1rem; }
+    
+    /* Image preview styling for Review & Save section */
+    .images-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    
+    .images-preview-grid .color-preview-item {
+      text-align: center;
+      padding: 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background: var(--container-bg);
+    }
+    
+    .images-preview-grid .color-preview-image {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid var(--border-color);
+      margin-bottom: 0.5rem;
+    }
+    
+    .images-preview-grid .color-name {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-color);
+      margin-bottom: 0.25rem;
+    }
+    
+    .images-preview-grid .color-swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      margin: 0 auto;
+      border: 2px solid var(--border-color);
+    }
+    
+    /* Variants matrix preview styling */
+    .variants-matrix-preview {
+      overflow-x: auto;
+    }
+    
+    .variants-matrix-preview table {
+      width: 100%;
+      min-width: 600px;
+      font-size: 0.875rem;
+    }
+    
+    .variants-matrix-preview th,
+    .variants-matrix-preview td {
+      padding: 0.5rem;
+      text-align: center;
+      border: 1px solid var(--border-color);
+    }
+    
+    .variants-matrix-preview th {
+      background: var(--background-light);
+      font-weight: 600;
+    }
+    
+    /* General image controls throughout the form */
+    .product-summary img,
+    .images-preview-grid img,
+    .color-image-preview,
+    .variant-image {
+      max-width: 100px;
+      max-height: 100px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+    }
+    
+    /* Smaller images for inline previews */
+    .inline-color-preview,
+    .summary-color-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 2px solid var(--border-color);
+      margin-right: 0.5rem;
+    }
+    
+    /* Product summary styling improvements */
+    .product-summary {
+      padding: 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background: var(--container-bg);
+    }
+    
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .summary-item:last-child {
+      border-bottom: none;
+    }
+    
+    .summary-item span:first-child {
+      font-weight: 600;
+      color: var(--text-color);
+      flex: 0 0 auto;
+      margin-right: 1rem;
+    }
+    
+    .summary-item span:last-child {
+      color: var(--text-muted);
+      text-align: right;
+      flex: 1;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .images-preview-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 0.75rem;
+      }
+      
+      .images-preview-grid .color-preview-image {
+        width: 60px;
+        height: 60px;
+      }
+      
+      .variants-matrix-preview {
+        font-size: 0.75rem;
+      }
+      
+      .summary-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+      }
+      
+      .summary-item span:last-child {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-container">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <i class="fas fa-store"></i>
+          <span class="brand-text">Seller Panel</span>
+        </div>
+        <button class="sidebar-toggle" id="sidebarToggle">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    
+    <div class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-title">Main</div>
+        <div>
+          <a href="sellerdashboard.html" class="nav-item">
+            <i class="fas fa-tachometer-alt"></i>
+            <span class="nav-text">Dashboard</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Products</div>
+        <div>
+          <a href="add_product.html" class="nav-item active">
+            <i class="fas fa-plus-circle"></i>
+            <span class="nav-text">Add Product</span>
+          </a>
+        </div>
+        <div>
+          <a href="inventory.html" class="nav-item">
+            <i class="fas fa-box-open"></i>
+            <span class="nav-text">Manage Inventory</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Orders</div>
+        <div>
+          <a href="orders.html" class="nav-item">
+            <i class="fas fa-receipt"></i>
+            <span class="nav-text">View Orders</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Reports</div>
+        <div>
+          <a href="analytics.html" class="nav-item">
+            <i class="fas fa-chart-line"></i>
+            <span class="nav-text">Analytics</span>
+          </a>
+        </div>
+      </div>
+      <div class="sidebar-footer">
+        <a href="../Public/index.html" class="nav-item">
+          <i class="fas fa-home"></i>
+          <span class="nav-text">Back to Home</span>
+        </a>
+        <a href="../Authenticator/login.html" class="nav-item logout-btn" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i>
+          <span class="nav-text">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+
+    <!-- Main content -->
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button class="mobile-toggle" id="mobileToggle">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search...">
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="topbar-action">
+            <i class="fas fa-bell"></i>
+            <span class="notification-dot"></span>
+          </button>
+          <button class="topbar-action">
+            <i class="fas fa-envelope"></i>
+          </button>
+          <div class="user-profile">
+            <img src="/placeholder.svg?height=40&width=40" alt="Seller">
+            <div class="user-info">
+              <span class="user-name">Seller</span>
+              <span class="user-role">Seller</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <div class="page-header">
+          <h1 class="page-title">Add New Product</h1>
+          <p class="page-subtitle">Create and manage your product listings with sizes, colors, images, and prices.</p>
+        </div>
+
+        <!-- Original Add Product content starts -->
+        <div class="content-section active" id="productSection">
+          <div class="card p-3">
+            <h5 class="mb-3">Add New Product</h5>
+
+            <!-- Step Indicator -->
+            <div class="step-indicator">
+              <div class="step active" data-step="1">
+                <div class="step-number">1</div>
+                <span>Basic Info</span>
+              </div>
+              <i class="fas fa-chevron-right text-muted"></i>
+              <div class="step" data-step="2">
+                <div class="step-number">2</div>
+                <span>Variants</span>
+              </div>
+              <i class="fas fa-chevron-right text-muted"></i>
+              <div class="step" data-step="3">
+                <div class="step-number">3</div>
+                <span>Review & Save</span>
+              </div>
+            </div>
+
+            <form id="addProductForm" enctype="multipart/form-data">
+              <!-- Step 1: Basic Information -->
+              <div class="form-step active" id="step1">
+                <h6 class="mb-3">Product Information</h6>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Product Name *</label>
+                    <input type="text" class="form-control" name="name" placeholder="Enter product name" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Category</label>
+                    <select class="form-select" name="category">
+                      <option value="">Select Category</option>
+                      <option value="Dresses & Skirts">Dresses & Skirts</option>
+                      <option value="Tops & Blouses">Tops & Blouses</option>
+                      <option value="Activewear & Yoga Pants">Activewear & Yoga Pants</option>
+                      <option value="Lingerie & Sleepwear">Lingerie & Sleepwear</option>
+                      <option value="Jackets & Coats">Jackets & Coats</option>
+                      <option value="Shoes & Accessories">Shoes & Accessories</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" name="description" rows="3" placeholder="Describe your product..."></textarea>
+                  </div>
+
+                  <!-- Flash Sale Toggle -->
+                  <div class="col-12">
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" id="flashSaleToggle" name="is_flash_sale">
+                      <label class="form-check-label" for="flashSaleToggle">
+                        <i class="fas fa-bolt text-warning me-1"></i>
+                        Enable Flash Sale
+                      </label>
+                      <small class="text-muted d-block">Flash sale products get highlighted in the marketplace</small>
+                    </div>
+                  </div>
+
+                  <!-- Default Product Image -->
+                  <div class="col-12">
+                    <label class="form-label">Default Product Image (Optional)</label>
+                    <input type="file" class="form-control" name="default_image" accept="image/*">
+                    <small class="text-muted">This will be used as fallback if variant images are not available</small>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 2: Variations -->
+              <div class="form-step" id="step2">
+                <h6 class="mb-4">Configure Product Variations</h6>
+                
+                <!-- Colors Section (Primary Variation) -->
+                <div class="mb-5">
+                  <h6 class="mb-3 text-primary"><i class="fas fa-palette me-2"></i>Colors & Images</h6>
+                  
+                  <!-- Preset Colors -->
+                  <div class="mb-4">
+                    <label class="form-label">Quick Add Colors</label>
+                    <div class="preset-colors-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.5rem;">
+                      <button type="button" class="preset-color-btn" data-color="#000000" data-name="Black">
+                        <span class="color-preview" style="background-color: #000000;"></span>
+                        Black
+                      </button>
+                      <button type="button" class="preset-color-btn" data-color="#FFFFFF" data-name="White">
+                        <span class="color-preview" style="background-color: #FFFFFF; border: 1px solid #ccc;"></span>
+                        White
+                      </button>
+                      <button type="button" class="preset-color-btn" data-color="#FF0000" data-name="Red">
+                        <span class="color-preview" style="background-color: #FF0000;"></span>
+                        Red
+                      </button>
+                      <button type="button" class="preset-color-btn" data-color="#0000FF" data-name="Blue">
+                        <span class="color-preview" style="background-color: #0000FF;"></span>
+                        Blue
+                      </button>
+                      <button type="button" class="preset-color-btn" data-color="#008000" data-name="Green">
+                        <span class="color-preview" style="background-color: #008000;"></span>
+                        Green
+                      </button>
+                      <button type="button" class="preset-color-btn" data-color="#FFFF00" data-name="Yellow">
+                        <span class="color-preview" style="background-color: #FFFF00;"></span>
+                        Yellow
+                      </button>
+                      <button type="button" class="preset-color-btn" data-color="#FFC0CB" data-name="Pink">
+                        <span class="color-preview" style="background-color: #FFC0CB;"></span>
+                        Pink
+                      </button>
+                      <button type="button" class="preset-color-btn" data-color="#800080" data-name="Purple">
+                        <span class="color-preview" style="background-color: #800080;"></span>
+                        Purple
+                      </button>
+                      <button type="button" class="preset-color-btn" data-color="#808080" data-name="Gray">
+                        <span class="color-preview" style="background-color: #808080;"></span>
+                        Gray
+                      </button>
+                      <button type="button" class="preset-color-btn" data-color="#A52A2A" data-name="Brown">
+                        <span class="color-preview" style="background-color: #A52A2A;"></span>
+                        Brown
+                      </button>
+                      <button type="button" class="preset-color-btn" data-color="#F5F5DC" data-name="Beige">
+                        <span class="color-preview" style="background-color: #F5F5DC;"></span>
+                        Beige
+                      </button>
+                      <button type="button" class="preset-color-btn" data-color="#000080" data-name="Navy">
+                        <span class="color-preview" style="background-color: #000080;"></span>
+                        Navy
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Custom Color Addition -->
+                  <div class="mb-4">
+                    <label class="form-label">Add Custom Color</label>
+                    <div class="custom-color-input" style="display: flex; gap: 0.5rem; align-items: end;">
+                      <div style="flex: 1;">
+                        <input type="text" class="form-control" id="customColorName" placeholder="Color name (e.g., Coral)">
+                      </div>
+                      <div style="flex: 0 0 60px;">
+                        <input type="color" class="form-control form-control-color" id="customColorPicker" value="#ff0000" style="height: 38px;">
+                      </div>
+                      <button type="button" class="btn btn-outline-primary" id="addCustomColorBtn">
+                        <i class="fas fa-plus"></i> Add
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Selected Colors Grid -->
+                  <div id="colorsConfigGrid" class="colors-config-grid">
+                    <div class="empty-state" style="text-align: center; padding: 3rem; color: #6c757d;">
+                      <i class="fas fa-palette" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+                      <p>Select colors above to configure them with images</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Sizes Section (Secondary Variation) -->
+                <div class="mb-5">
+                  <h6 class="mb-3 text-secondary"><i class="fas fa-ruler-horizontal me-2"></i>Available Sizes</h6>
+                  
+                  <!-- Size Selection -->
+                  <div class="mb-4">
+                    <label class="form-label">Select Available Sizes *</label>
+                    <div class="size-selector">
+                      <div class="size-pill" data-size="XS">XS</div>
+                      <div class="size-pill" data-size="S">S</div>
+                      <div class="size-pill" data-size="M">M</div>
+                      <div class="size-pill" data-size="L">L</div>
+                      <div class="size-pill" data-size="XL">XL</div>
+                      <div class="size-pill" data-size="XXL">XXL</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Variant Matrix -->
+                <div class="mb-4" id="variantMatrixSection" style="display: none;">
+                  <h6 class="mb-3 text-success"><i class="fas fa-table me-2"></i>Size-Color Variants Matrix</h6>
+                  <p class="text-muted mb-3">Set price, discount price, and stock for each size-color combination</p>
+                  <div id="variantMatrix" class="variant-matrix-container">
+                    <!-- Matrix will be generated here -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 3: Review & Save -->
+              <div class="form-step" id="step3">
+                <h6 class="mb-3">Review Product Information</h6>
+                
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="product-summary">
+                      <h6>Product Details</h6>
+                      <div class="summary-item">
+                        <span>Name:</span>
+                        <span id="summary-name">-</span>
+                      </div>
+                      <div class="summary-item">
+                        <span>Category:</span>
+                        <span id="summary-category">-</span>
+                      </div>
+                      <div class="summary-item">
+                        <span>Description:</span>
+                        <span id="summary-description">-</span>
+                      </div>
+                      <div class="summary-item">
+                        <span>Flash Sale:</span>
+                        <span id="summary-flash-sale">-</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="product-summary">
+                      <h6>Configuration Summary</h6>
+                      <div class="summary-item">
+                        <span>Available Sizes:</span>
+                        <span id="summary-sizes">-</span>
+                      </div>
+                      <div class="summary-item">
+                        <span>Available Colors:</span>
+                        <span id="summary-colors">-</span>
+                      </div>
+                      <div class="summary-item">
+                        <span>Total Variants:</span>
+                        <span id="summary-total-variants">0</span>
+                      </div>
+                      <div class="summary-item">
+                        <span>Total Stock:</span>
+                        <span id="summary-total-stock">0</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Variants Matrix Preview -->
+                <div class="row mt-4">
+                  <div class="col-12">
+                    <div class="product-summary">
+                      <h6>Size-Color Matrix Preview</h6>
+                      <div id="summary-variants-matrix" class="variants-matrix-preview">
+                        <!-- Matrix will be shown here -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Images Preview -->
+                <div class="row mt-4">
+                  <div class="col-12">
+                    <div class="product-summary">
+                      <h6>Product Images Preview</h6>
+                      <div id="summary-images-preview" class="images-preview-grid">
+                        <!-- Images will be shown here -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Form Navigation -->
+              <div class="form-navigation">
+                <button type="button" class="btn btn-outline-secondary btn-step" id="prevBtn" style="display: none;">
+                  <i class="fas fa-arrow-left me-2"></i>Previous
+                </button>
+                <button type="button" class="btn btn-primary btn-step" id="nextBtn">
+                  Next<i class="fas fa-arrow-right ms-2"></i>
+                </button>
+                <button type="submit" id="submitBtn" class="btn btn-primary">
+                  <i class="fas fa-save me-2"></i>Save Product
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <!-- Original Add Product content ends -->
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/js/seller-dashboard.js"></script>
+  <script src="/static/js/product-management.js"></script>
+</body>
+</html>

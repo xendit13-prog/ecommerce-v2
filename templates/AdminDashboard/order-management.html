@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Management - Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="stylesheet" href="/static/css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <i class="fas fa-crown"></i>
+                    <span class="brand-text">Admin Panel</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="/admin/dashboard" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="/admin/seller-applications" class="nav-item">
+                    <i class="fas fa-store"></i>
+                    <span class="nav-text">Seller Applications</span>
+                    <span class="nav-badge" id="sellerAppsBadge">0</span>
+                </a>
+                <a href="/admin/rider-applications" class="nav-item">
+                    <i class="fas fa-motorcycle"></i>
+                    <span class="nav-text">Rider Applications</span>
+                    <span class="nav-badge" id="riderAppsBadge">0</span>
+                </a>
+                <a href="/admin/order-management" class="nav-item active">
+                    <i class="fas fa-box"></i>
+                    <span class="nav-text">Order Management</span>
+                </a>
+                <a href="/admin/reports" class="nav-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span class="nav-text">Reports</span>
+                </a>
+                <a href="/admin/settings" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span class="nav-text">Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#logout" class="nav-item logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="nav-text">Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Top Bar -->
+            <header class="admin-topbar">
+                <div class="topbar-left">
+                    <button class="mobile-toggle" id="mobileToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search orders...">
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <button class="topbar-action">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-dot"></span>
+                    </button>
+                    <button class="topbar-action">
+                        <i class="fas fa-envelope"></i>
+                    </button>
+                    <div class="user-profile">
+                        <img src="/placeholder.svg?height=40&width=40" alt="Admin">
+                        <div class="user-info">
+                            <span class="user-name">Admin User</span>
+                            <span class="user-role">Administrator</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Order Management Content -->
+            <div class="admin-content" id="adminContent">
+                <div class="page-header">
+                    <h1 class="page-title">Order Management</h1>
+                    <p class="page-subtitle">Manage all orders and deliveries</p>
+                </div>
+
+                <!-- Order Stats -->
+                <div class="stats-grid" id="orderStatsGrid" style="margin-bottom: 30px;">
+                    <!-- Order stats will be loaded dynamically -->
+                    <div class="loading-placeholder">Loading order statistics...</div>
+                </div>
+
+                <!-- Filter Bar -->
+                <div class="data-card" style="margin-bottom: 20px;">
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap; align-items: center;">
+                        <select class="filter-select" style="padding: 10px 15px; border: 1px solid var(--gray-300); border-radius: 8px; background: white;">
+                            <option>All Status</option>
+                            <option>Pending</option>
+                            <option>Processing</option>
+                            <option>In Transit</option>
+                            <option>Completed</option>
+                            <option>Cancelled</option>
+                        </select>
+                        <input type="date" class="filter-select" style="padding: 10px 15px; border: 1px solid var(--gray-300); border-radius: 8px; background: white;">
+                        <button class="btn-secondary" style="margin-left: auto;">
+                            <i class="fas fa-download"></i> Export Orders
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Orders Table -->
+                <div class="data-card">
+                    <div class="card-header">
+                        <h2 class="card-title">All Orders</h2>
+                        <button class="btn-secondary">Refresh</button>
+                    </div>
+                    <div class="table-container" id="ordersTableContainer">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Items</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Payment</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Orders will be loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>

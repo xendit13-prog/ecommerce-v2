@@ -1,0 +1,2283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women's Apparel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <header class="main-header">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="#">
+                   <a href="/" class="brand">
+                <img src="/static/image.png" alt="Grande" class="brand-logo">
+                </a>
+                </a>
+                
+                <div class="header-divider d-none d-lg-block">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#home">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/templates/Public/market.html">Shop</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#categories">Categories</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#sale">Sale</a>
+                        </li>
+                    </ul>
+
+                    <div class="position-relative notification-container">
+                        <button class="action-btn notification-btn" id="notificationBtn">
+                            <i class="fas fa-bell"></i>
+                            <span class="cart-count" id="notificationCount" style="display: none;">0</span>
+                        </button>
+                        <div class="notification-dropdown" id="notificationDropdown">
+                            <div class="notification-header">
+                                <h5 class="notification-title">Notifications</h5>
+                                <button class="mark-all-read" id="markAllRead">Mark all read</button>
+                            </div>
+                            <div class="notification-list" id="notificationList">
+                                <div class="loading-notifications">
+                                    <div class="spinner"></div>
+                                </div>
+                            </div>
+                            <div class="notification-see-all">
+                                <a href="/templates/Public/notifications.html">
+                                    
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="position-relative message-container">
+                        <button class="action-btn message-btn" id="messageBtn" title="Messages">
+                            <i class="fas fa-comments"></i>
+                        </button>
+                        
+                        <div class="message-dropdown" id="messageDropdown">
+                            <div class="message-header">
+                                <h6 class="message-title">Messages</h6>
+                                <button class="mark-all-read" id="markAllMessagesRead">Mark all read</button>
+                            </div>
+                            <div class="message-list" id="messageList">
+                                 Messages will be loaded here 
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="position-relative cart-container">
+                        <a href="/templates/Public/cart.html" class="action-btn cart-btn" id="cartBtn">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </a>
+                        <div class="cart-dropdown" id="cartDropdown">
+                            <div class="cart-dropdown-header">
+                                <h5 class="cart-dropdown-title">Shopping Cart</h5>
+                            </div>
+                            <div class="cart-dropdown-items" id="cartDropdownItems">
+                                <div class="loading-cart" id="cartLoading">
+                                    <div class="spinner"></div>
+                                </div>
+                            </div>
+                            <div class="cart-dropdown-footer" id="cartDropdownFooter" style="display: none;">
+                                <div class="cart-total">
+                                    <span>Total:</span>
+                                    <span id="cartTotal">₱0.00</span>
+                                </div>
+                                <div class="cart-actions">
+                                    <a href="/templates/Public/cart.html" class="btn-view-cart">View Cart</a>
+                                    <a href="/templates/Public/checkout.html" class="btn-checkout">Checkout</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="user-section" id="userSection">
+                        <!-- Not logged in state -->
+                        <div id="authLinks" class="auth-buttons">
+                            <a href="/templates/Authenticator/login.html" class="action-btn login-btn">
+                                <i class="fas fa-sign-in-alt"></i>
+                                <span class="btn-text">Login</span>
+                            </a>
+                            <a href="/templates/Authenticator/register.html" class="action-btn register-btn">
+                                <i class="fas fa-user-plus"></i>
+                                <span class="btn-text">Register</span>
+                            </a>
+                        </div>
+                        
+                        <!-- Logged in state -->
+                        <div id="userDropdownContainer" class="user-dropdown-container" style="display: none;">
+                            <button class="user-profile-btn" id="userProfileBtn" type="button">
+                                <div class="user-avatar" id="userAvatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="user-info" id="userInfo">
+                                    <span class="user-name" id="userName">User Name</span>
+                                    <span class="user-role" id="userRole">Role</span>
+                                </div>
+                                <i class="fas fa-chevron-down dropdown-arrow"></i>
+                            </button>
+                            
+                            <div class="user-dropdown-menu" id="userDropdownMenu">
+                                <div class="dropdown-header">
+                                    <div class="user-avatar-large">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="user-details">
+                                        <h6 class="dropdown-user-name" id="dropdownUserName">User Name</h6>
+                                        <p class="dropdown-user-email" id="dropdownUserEmail">user@email.com</p>
+                                        <span class="dropdown-user-role" id="dropdownUserRole">Role</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="dropdown-divider"></div>
+                                
+                                <div class="dropdown-section">
+                                    <a href="#" class="dropdown-item" id="profileLink">
+                                        <i class="fas fa-user-circle"></i>
+                                        <span>My Profile</span>
+                                    </a>
+                                    <a href="#" class="dropdown-item" id="ordersLink">
+                                        <i class="fas fa-shopping-bag"></i>
+                                        <span>My Orders</span>
+                                    </a>
+                                    <a href="#" class="dropdown-item" id="wishlistLink">
+                                        <i class="fas fa-heart"></i>
+                                        <span>Wishlist</span>
+                                    </a>
+                                    <a href="#" class="dropdown-item" id="settingsLink">
+                                        <i class="fas fa-cog"></i>
+                                        <span>Settings</span>
+                                    </a>
+                                </div>
+                                
+                                <div class="dropdown-divider"></div>
+                                
+                                <!-- Role-specific dashboard links will be inserted here by JavaScript -->
+                                <div class="dropdown-section" id="roleDashboardSection">
+                                    <!-- Dynamic content based on user role -->
+                                </div>
+                                
+                                <div class="dropdown-divider" id="roleDivider" style="display: none;"></div>
+                                
+                                <div class="dropdown-section">
+                                    <a href="#" class="dropdown-item text-danger" id="logoutBtn" onclick="AuthManager.logout(); return false;">
+                                        <i class="fas fa-sign-out-alt"></i>
+                                        <span>Logout</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    <div class="dropdown d-inline-block ms-2" id="roleDropdown">
+                        <a class="action-btn" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-th-large"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" id="roleDropdownMenu">
+                             Content will be populated by JavaScript based on user role 
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <span class="hero-badge">New Collection 2025</span>
+                        <h1 class="hero-title">Discover Your Perfect Style</h1>
+                        <p class="hero-description">Elevate your wardrobe with our curated collection of premium women's fashion. From elegant dresses to comfortable activewear, find pieces that celebrate your unique style and confidence.</p>
+                        <div class="hero-buttons">
+                            <a href="/templates/Public/market.html" class="btn btn-primary-custom">
+                                <i class="fas fa-shopping-bag me-2"></i>Shop Now
+                            </a>
+                            <a href="#categories" class="btn btn-outline-custom">
+                                <i class="fas fa-th-large me-2"></i>Browse Categories
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image">
+                        <img src="https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Fashion Model" class="img-fluid">
+                        <div class="hero-badge-float">
+                            <span>Premium Quality</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Replace the existing categories section in index.html -->
+<section class="categories-section" id="categories">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-badge">Shop by Category</span>
+            <h2 class="section-title">Featured Categories</h2>
+            <p class="section-description">Explore our carefully curated collection of premium women's fashion across all categories</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-dress"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Dresses & Skirts</h3>
+                        <p>Elegant pieces for every occasion</p>
+                        <a href="/templates/Public/market.html?category=Fashion" class="btn">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Tops & Blouses</h3>
+                        <p>Versatile styles for work and play</p>
+                        <a href="/templates/Public/market.html?category=Fashion" class="btn">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Activewear & Yoga</h3>
+                        <p>Comfort meets performance</p>
+                        <a href="/templates/Public/market.html?category=Fashion" class="btn">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Lingerie & Sleepwear</h3>
+                        <p>Intimate essentials for comfort</p>
+                        <a href="/templates/Public/market.html?category=Fashion" class="btn">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-hat-cowboy"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Jackets & Coats</h3>
+                        <p>Outerwear that makes a statement</p>
+                        <a href="/templates/Public/market.html?category=Fashion" class="btn">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-shoe-prints"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Shoes & Accessories</h3>
+                        <p>Complete your perfect look</p>
+                        <a href="/templates/Public/market.html?category=Fashion" class="btn">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Add this after the categories section and before the newsletter section -->
+<section class="flash-deals-section">
+    <div class="container">
+        <div class="section-header d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <span class="section-badge">Limited Time</span>
+                <h2 class="section-title mb-0">Flash Deals <i class="fas fa-bolt text-warning"></i></h2>
+            </div>
+            <a href="/templates/Public/market.html?category=flash-deals" class="see-all-link">
+                See All <i class="fas fa-chevron-right ms-2"></i>
+            </a>
+        </div>
+        
+        <div class="flash-deals-grid">
+            <!-- Flash Deal Products -->
+            <div class="flash-deal-card">
+                <div class="discount-badge">-70%</div>
+                <div class="product-image">
+                    <img src="https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg" alt="Product">
+                </div>
+                <div class="product-info">
+                    <div class="price-info">
+                        <span class="current-price">$29.99</span>
+                        <span class="original-price">$99.99</span>
+                    </div>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress">
+                            <div class="progress-bar bg-danger" style="width: 75%"></div>
+                        </div>
+                        <span class="sold-text">75% SOLD</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Add more flash deal cards as needed -->
+        </div>
+    </div>
+</section>
+
+<section class="trending-section">
+    <div class="container">
+        <div class="section-header d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <span class="section-badge">Popular</span>
+                <h2 class="section-title mb-0">Trending Now</h2>
+            </div>
+            <a href="/templates/Public/market.html?category=trending" class="see-all-link">
+                See All <i class="fas fa-chevron-right ms-2"></i>
+            </a>
+        </div>
+        
+        <div class="product-grid">
+            <!-- Trending Products -->
+            <!-- Add your product cards here -->
+        </div>
+    </div>
+</section>
+           
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="newsletter-title">Stay in Style</h2>
+                    <p class="newsletter-description">Subscribe to our newsletter and be the first to know about new arrivals, exclusive deals, styling tips, and special member-only promotions.</p>
+                    <div class="newsletter-form">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Enter your email address" required>
+                            <button class="btn btn-newsletter" type="button">
+                                <i class="fas fa-paper-plane me-2"></i>Subscribe
+                            </button>
+                        </div>
+                    </div>
+                    <div class="newsletter-benefits">
+                        <div class="benefit-item">
+                            <i class="fas fa-gift"></i>
+                            <span>Exclusive Offers</span>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-shipping-fast"></i>
+                            <span>Early Access</span>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-star"></i>
+                            <span>Style Tips</span>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-crown"></i>
+                            <span>VIP Treatment</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> 
+    <footer class="main-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="footer-brand">
+                        <h3>Women's Apparel</h3>
+                        <p>Elevating your style with premium women's fashion. Discover pieces that celebrate your unique beauty and confidence. Quality, style, and comfort in every piece.</p>
+                        <div class="social-links">
+                            <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+                            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <div class="footer-links">
+                        <h4>Shop</h4>
+                        <ul>
+                            <li><a href="/templates/Public/market.html?filter=new">New Arrivals</a></li>
+                            <li><a href="/templates/Public/market.html?category=dresses">Dresses</a></li>
+                            <li><a href="/templates/Public/market.html?category=tops">Tops & Blouses</a></li>
+                            <li><a href="/templates/Public/market.html?category=activewear">Activewear</a></li>
+                            <li><a href="/templates/Public/market.html?filter=sale">Sale Items</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <div class="footer-links">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="/templates/Public/about.html">About Us</a></li>
+                            <li><a href="/templates/Public/careers.html">Careers</a></li>
+                            <li><a href="/templates/Public/press.html">Press</a></li>
+                            <li><a href="/templates/Public/blog.html">Blog</a></li>
+                            <li><a href="/templates/Public/sustainability.html">Sustainability</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <div class="footer-links">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="/templates/Public/help.html">Help Center</a></li>
+                            <li><a href="/templates/Public/size-guide.html">Size Guide</a></li>
+                            <li><a href="/templates/Public/returns.html">Returns & Exchanges</a></li>
+                            <li><a href="/templates/Public/shipping.html">Shipping Info</a></li>
+                            <li><a href="/templates/Public/contact.html">Contact Us</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <div class="footer-links">
+                        <h4>Account</h4>
+                        <ul>
+                            <li><a href="/templates/Authenticator/login.html">Sign In</a></li>
+                            <li><a href="/templates/Public/profile.html">My Account</a></li>
+                            <li><a href="/templates/Public/orders.html">Order History</a></li>
+                            <li><a href="/templates/Public/wishlist.html">Wishlist</a></li>
+                            <li><a href="/templates/Public/rewards.html">Rewards Program</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <p>&copy; 2025 Women's Apparel. All rights reserved. | 
+                           <a href="/templates/Public/privacy.html">Privacy Policy</a> | 
+                           <a href="/templates/Public/terms.html">Terms of Service</a>
+                        </p>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="payment-methods">
+                            <img src="https://via.placeholder.com/40x25/003744/FFFFFF?text=VISA" alt="Visa">
+                            <img src="https://via.placeholder.com/40x25/003744/FFFFFF?text=MC" alt="Mastercard">
+                            <img src="https://via.placeholder.com/40x25/003744/FFFFFF?text=AMEX" alt="American Express">
+                            <img src="https://via.placeholder.com/40x25/003744/FFFFFF?text=PP" alt="PayPal">
+                            <img src="https://via.placeholder.com/40x25/003744/FFFFFF?text=GPay" alt="Google Pay">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/role-menu.js"></script>
+    
+    <!-- Clean Enhanced JavaScript -->
+    <script>
+/// Enhanced E-commerce Script - Fixed Notification System
+// ==========================================
+
+// Global Variables
+let cartCount = 0;
+let countdownTimer;
+
+// Session Management Utility
+class SessionManager {
+    static isAuthenticated() {
+        // Standardized to use auth_user and auth_token primarily, with fallbacks
+        const userData = localStorage.getItem('auth_user');
+        const token = localStorage.getItem('auth_token');
+        
+        // Fallback to other possible keys for compatibility
+        if (!userData || !token) {
+            const userKeys = ['user_info', 'loggedInUser ', 'logged_in_user', 'user'];
+            const tokenKeys = ['jwt_token', 'token', 'authToken'];
+            
+            const hasUserInfo = userKeys.some(key => {
+                const data = localStorage.getItem(key);
+                return data && data !== 'null' && data !== 'undefined';
+            });
+            
+            const hasToken = tokenKeys.some(key => {
+                const t = localStorage.getItem(key);
+                return t && t !== 'null' && t !== 'undefined' && t.length > 0;
+            });
+            
+            return hasUserInfo && hasToken;
+        }
+        
+        // Validate that userData is valid JSON
+        try {
+            JSON.parse(userData);
+            return token && token.length > 0;
+        } catch (e) {
+            return false;
+        }
+    }
+    
+    static getValidToken() {
+        // Primary key
+        let token = localStorage.getItem('auth_token');
+        if (token && token !== 'null' && token !== 'undefined' && token.length > 0) {
+            return token;
+        }
+        
+        // Fallback keys
+        const tokenKeys = ['jwt_token', 'token', 'authToken'];
+        for (const key of tokenKeys) {
+            token = localStorage.getItem(key);
+            if (token && token !== 'null' && token !== 'undefined' && token.length > 0) {
+                // Migrate to standard key for consistency
+                localStorage.setItem('auth_token', token);
+                // Clean up old key (optional, but good practice)
+                localStorage.removeItem(key);
+                return token;
+            }
+        }
+        
+        return null;
+    }
+    
+    static getUserInfo() {
+        // Primary key
+        let userData = localStorage.getItem('auth_user');
+        if (userData && userData !== 'null') {
+            try {
+                return typeof userData === 'string' ? JSON.parse(userData) : userData;
+            } catch (e) {
+                // If parsing fails, treat as simple string (e.g., email)
+                return {
+                    email: userData,
+                    name: userData.split('@')[0]
+                };
+            }
+        }
+        
+        // Fallback keys
+        const userKeys = ['user_info', 'loggedInUser ', 'logged_in_user', 'user'];
+        for (const key of userKeys) {
+            userData = localStorage.getItem(key);
+            if (userData && userData !== 'null') {
+                try {
+                    const parsed = typeof userData === 'string' ? JSON.parse(userData) : userData;
+                    // Migrate to standard key
+                    localStorage.setItem('auth_user', JSON.stringify(parsed));
+                    localStorage.removeItem(key);
+                    return parsed;
+                } catch (e) {
+                    return {
+                        email: userData,
+                        name: userData.split('@')[0]
+                    };
+                }
+            }
+        }
+        
+        return null;
+    }
+    
+    static clearSession() {
+        const keysToRemove = [
+            'auth_user', 'user_info', 'loggedInUser ', 'logged_in_user', 'user',
+            'auth_token', 'jwt_token', 'token', 'authToken'
+        ];
+        
+        keysToRemove.forEach(key => localStorage.removeItem(key));
+    }
+}
+
+// AuthManager Class - Handles login state persistence and UI updates
+class AuthManager {
+    static saveAuthState(userData, token) {
+        // Standardize storage
+        localStorage.setItem('auth_user', JSON.stringify(userData));
+        localStorage.setItem('auth_token', token);
+        
+        // Clean up any old keys for consistency
+        const oldUserKeys = ['user_info', 'loggedInUser ', 'logged_in_user', 'user'];
+        const oldTokenKeys = ['jwt_token', 'token', 'authToken'];
+        oldUserKeys.forEach(key => localStorage.removeItem(key));
+        oldTokenKeys.forEach(key => localStorage.removeItem(key));
+        
+        // Update UI immediately
+        this.updateLoginState(true);
+        
+        // Trigger storage event for other tabs
+        window.dispatchEvent(new StorageEvent('storage', {
+            key: 'auth_user',
+            newValue: JSON.stringify(userData)
+        }));
+    }
+
+    static clearAuthState() {
+        // Clear all auth-related data
+        localStorage.removeItem('auth_user');
+        localStorage.removeItem('auth_token');
+        localStorage.removeItem('jwt_token');
+        
+        // Clear any cart data associated with the user
+        const userInfo = this.getAuthUser();
+        if (userInfo) {
+            localStorage.removeItem(`cart_${userInfo.email || userInfo.id || 'user'}`);
+        }
+        
+        // Clear any pending redirects or cart items
+        sessionStorage.removeItem('redirect_after_login');
+        sessionStorage.removeItem('pending_cart_item');
+        
+        // Update UI state
+        this.updateLoginState(false);
+    }
+
+    static logout() {
+        // Prevent multiple simultaneous logout calls
+        if (this._loggingOut) return;
+        
+        // Ask for confirmation
+        if (!confirm('Are you sure you want to logout?')) {
+            return;
+        }
+        
+        this._loggingOut = true;
+        
+        try {
+            // Clear all auth data
+            localStorage.removeItem('auth_user');
+            localStorage.removeItem('auth_token');
+            localStorage.removeItem('jwt_token');
+            localStorage.removeItem('cart_data');
+            
+            // Clear session data
+            sessionStorage.clear();
+            
+            // Update UI state immediately
+            this.updateLoginState(false);
+            
+            // Show success message briefly
+            showNotification('Logging out...', 'info');
+            
+            // Redirect to home page immediately
+            setTimeout(() => {
+                window.location.href = '/templates/Public/index.html';
+            }, 300);
+        } finally {
+            // Reset flag after a short delay
+            setTimeout(() => {
+                this._loggingOut = false;
+            }, 1000);
+        }
+    }
+
+    static isLoggedIn() {
+        return SessionManager.isAuthenticated();
+    }
+
+    static getAuthUser () {
+        return SessionManager.getUserInfo();
+    }
+
+    static getAuthToken() {
+        return SessionManager.getValidToken();
+    }
+
+    static updateLoginState(isLoggedIn) {
+        const userIcon = document.getElementById('userIcon');
+        const authLinks = document.getElementById('authLinks');
+        
+        if (!authLinks) return; // Safety check
+        
+        if (isLoggedIn) {
+            const user = this.getAuthUser ();
+            if (user && userIcon) {
+                // Update icon to avatar if it exists
+                if (userIcon.tagName === 'A') {
+                    userIcon.innerHTML = `
+                        <div class="user-avatar">
+                            ${user.name ? user.name.charAt(0).toUpperCase() : (user.email ? user.email.charAt(0).toUpperCase() : 'U')}
+                        </div>
+                    `;
+                }
+            }
+            
+            // Replace authLinks with logged-in dropdown
+            authLinks.innerHTML = `
+                <div class="dropdown">
+                    <a class="action-btn" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <div class="user-avatar">
+                            ${user?.name ? user.name.charAt(0).toUpperCase() : (user?.email ? user.email.charAt(0).toUpperCase() : 'U')}
+                        </div>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="/templates/Public/profile.html">Profile</a></li>
+                        <li><a class="dropdown-item" href="/templates/Public/orders.html">Orders</a></li>
+                        <li><a class="dropdown-item" href="/templates/Public/wishlist.html">Wishlist</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" onclick="AuthManager.logout(); return false;">Logout</a></li>
+                    </ul>
+                </div>
+            `;
+            
+            // Re-attach Bootstrap dropdown behavior if needed
+            const dropdownElement = authLinks.querySelector('[data-bs-toggle="dropdown"]');
+            if (dropdownElement && typeof bootstrap !== 'undefined') {
+                new bootstrap.Dropdown(dropdownElement);
+            }
+        } else {
+            // Reset to login state
+            if (userIcon) {
+                userIcon.innerHTML = '<i class="fas fa-user"></i>';
+            }
+            authLinks.innerHTML = `
+                <a href="/templates/Authenticator/login.html" class="action-btn user-btn" id="userIcon">
+                    <i class="fas fa-user"></i>
+                </a>
+            `;
+        }
+    }
+
+    static checkAuthAndRedirect() {
+        if (!this.isLoggedIn()) {
+            const currentPath = window.location.pathname + window.location.search;
+            sessionStorage.setItem('redirect_after_login', currentPath);
+            window.location.href = '/templates/Authenticator/login.html';
+            return false;
+        }
+        return true;
+    }
+}
+
+// FIXED Notification Manager
+class NotificationManager {
+    constructor() {
+        this.notifications = [];
+        this.unreadCount = 0;
+        this.notificationBtn = document.getElementById('notificationBtn');
+        this.notificationDropdown = document.getElementById('notificationDropdown');
+        this.notificationList = document.getElementById('notificationList');
+        this.badge = document.querySelector('.notification-btn .cart-count');
+        this.isLoading = false;
+        this.retryCount = 0;
+        this.maxRetries = 3;
+        this.hideTimeout = null;
+        
+        this.init();
+    }
+    
+    async init() {
+        this.setupEventListeners();
+        
+        // Only load notifications if user is authenticated
+        if (AuthManager.isLoggedIn()) {
+            await this.loadNotifications();
+            this.startPolling();
+        } else {
+            this.renderUnauthenticatedState();
+        }
+    }
+
+    setupEventListeners() {
+        if (!this.notificationBtn || !this.notificationDropdown) {
+            console.warn('Notification elements not found');
+            return;
+        }
+
+        // Desktop hover behavior
+        if (window.innerWidth > 768) {
+            this.notificationBtn.addEventListener('mouseenter', () => {
+                this.showDropdown();
+            });
+
+            this.notificationDropdown.addEventListener('mouseenter', () => {
+                clearTimeout(this.hideTimeout);
+            });
+
+            this.notificationBtn.addEventListener('mouseleave', () => {
+                this.hideTimeout = setTimeout(() => {
+                    if (!this.notificationDropdown.matches(':hover')) {
+                        this.hideDropdown();
+                    }
+                }, 100);
+            });
+
+            this.notificationDropdown.addEventListener('mouseleave', () => {
+                this.hideDropdown();
+            });
+        } else {
+            // Mobile tap behavior
+            this.notificationBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                this.toggleDropdown();
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!this.notificationBtn.contains(e.target) && 
+                    !this.notificationDropdown.contains(e.target)) {
+                    this.hideDropdown();
+                }
+            });
+        }
+
+        // Mark all as read button
+        const markAllReadBtn = document.getElementById('markAllRead');
+        if (markAllReadBtn) {
+            markAllReadBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                this.markAllAsRead();
+            });
+        }
+
+        // Notification item clicks
+        this.notificationDropdown.addEventListener('click', (e) => {
+            const notificationItem = e.target.closest('.notification-item');
+            if (notificationItem) {
+                const notificationId = notificationItem.dataset.id;
+                this.handleNotificationClick(notificationId);
+            }
+        });
+    }
+
+    showDropdown() {
+        if (!this.notificationDropdown) return;
+        
+        clearTimeout(this.hideTimeout);
+        this.notificationDropdown.style.display = 'block';
+        
+        // Load notifications if authenticated, otherwise show appropriate message
+        if (AuthManager.isLoggedIn()) {
+            if (this.notifications.length === 0 && !this.isLoading) {
+                this.loadNotifications();
+            }
+        } else {
+            this.renderUnauthenticatedState();
+        }
+    }
+
+    // FIXED: Proper notification loading with better error handling
+    async loadNotifications() {
+        if (this.isLoading) return;
+        
+        const token = AuthManager.getAuthToken();
+        
+        // If no token, show unauthenticated state
+        if (!token) {
+            this.renderUnauthenticatedState();
+            return;
+        }
+
+        this.isLoading = true;
+        
+        // Show loading state
+        if (this.notificationList) {
+            this.notificationList.innerHTML = `
+                <div class="loading-notifications">
+                    <div class="spinner"></div>
+                    <p style="margin-top: 10px; font-size: 0.9rem; color: #666;">Loading notifications...</p>
+                </div>
+            `;
+        }
+
+        try {
+            console.log('Loading notifications with token:', token.substring(0, 20) + '...');
+            
+            const response = await fetch('/api/notifications', {
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json',
+                    'Cache-Control': 'no-cache'
+                }
+            });
+
+            console.log('Notification response status:', response.status);
+            
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+            }
+
+            const data = await response.json();
+            console.log('Notifications response data:', data);
+
+            if (data.success) {
+                // Update notifications array and counts
+                this.notifications = data.notifications || [];
+                this.unreadCount = data.unread_count || 0;
+                
+                console.log(`Loaded ${this.notifications.length} notifications, ${this.unreadCount} unread`);
+
+                // Update UI
+                this.updateBadge();
+                this.renderNotifications();
+                
+                // Reset retry count on success
+                this.retryCount = 0;
+            } else {
+                throw new Error(data.error || 'Failed to load notifications');
+            }
+
+        } catch (error) {
+            console.error('Error loading notifications:', error);
+            this.handleNotificationLoadError(error);
+        } finally {
+            this.isLoading = false;
+        }
+    }
+
+    // FIXED: Better error handling
+    handleNotificationLoadError(error) {
+        this.retryCount++;
+        
+        if (this.notificationList) {
+            if (error.message.includes('401') || error.message.includes('403')) {
+                // Authentication error - clear session and redirect
+                AuthManager.clearAuthState();
+                this.renderUnauthenticatedState();
+            } else if (this.retryCount < this.maxRetries) {
+                // Show retry option
+                this.notificationList.innerHTML = `
+                    <div class="notification-empty">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p>Failed to load notifications</p>
+                        <small>${error.message}</small>
+                        <button onclick="notificationManager.loadNotifications()" 
+                                class="btn btn-primary-custom btn-sm mt-3">
+                            <i class="fas fa-sync"></i> Retry (${this.retryCount}/${this.maxRetries})
+                        </button>
+                    </div>
+                `;
+            } else {
+                // Max retries reached
+                this.notificationList.innerHTML = `
+                    <div class="notification-empty">
+                        <i class="fas fa-times-circle"></i>
+                        <p>Unable to load notifications</p>
+                        <small>Please refresh the page or try again later</small>
+                        <button onclick="window.location.reload()" 
+                                class="btn btn-primary-custom btn-sm mt-3">
+                            <i class="fas fa-refresh"></i> Refresh Page
+                        </button>
+                    </div>
+                `;
+            }
+        }
+    }
+
+    // FIXED: Separate unauthenticated state
+    renderUnauthenticatedState() {
+        if (!this.notificationList) return;
+        
+        this.notificationList.innerHTML = `
+            <div class="notification-empty">
+                <i class="fas fa-bell-slash"></i>
+                <p>Login to view notifications</p>
+                <small>Sign in to see your order updates and messages</small>
+                <a href="/templates/Authenticator/login.html" 
+                   class="btn btn-primary-custom btn-sm mt-3">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+            </div>
+        `;
+        
+        // Hide badge for unauthenticated users
+        if (this.badge) {
+            this.badge.style.display = 'none';
+        }
+    }
+
+    // FIXED: Better notification rendering with product images
+    renderNotifications() {
+        if (!this.notificationList) return;
+
+        if (!this.notifications || this.notifications.length === 0) {
+            this.notificationList.innerHTML = `
+                <div class="notification-empty">
+                    <i class="fas fa-bell"></i>
+                    <p>No notifications yet</p>
+                    <small>We'll notify you about order updates and important messages</small>
+                </div>
+            `;
+            return;
+        }
+
+        this.notificationList.innerHTML = this.notifications.map(notification => {
+            const hasProductImage = notification.image_url && 
+                                   (notification.image_url.includes('/products/') || 
+                                    notification.image_url.includes('product') ||
+                                    notification.type.startsWith('order_'));
+            
+            return `
+                <div class="notification-item ${notification.is_read ? '' : 'unread'}" 
+                     data-id="${notification.id}">
+                    ${hasProductImage ? `
+                        <img src="${notification.image_url}" 
+                             alt="Product" 
+                             class="notification-image"
+                             style="border-radius: 8px; object-fit: cover;"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="notification-icon" style="display: none;">
+                            <i class="fas ${this.getNotificationIcon(notification.type)}"></i>
+                        </div>
+                    ` : `
+                        <div class="notification-icon" style="background: ${this.getNotificationIconColor(notification.type)};">
+                            <i class="fas ${this.getNotificationIcon(notification.type)}"></i>
+                        </div>
+                    `}
+                    <div class="notification-content">
+                        <div class="notification-message">${notification.message}</div>
+                        <div class="notification-time">${notification.time_ago || this.formatTime(notification.created_at)}</div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    getNotificationIconColor(type) {
+        const colorMap = {
+            'order_pending': 'linear-gradient(135deg, #ffa726, #ff9800)',
+            'order_confirmed': 'linear-gradient(135deg, #66bb6a, #4caf50)',
+            'order_prepared': 'linear-gradient(135deg, #42a5f5, #2196f3)',
+            'order_shipped': 'linear-gradient(135deg, #26c6da, #00bcd4)',
+            'order_delivered': 'linear-gradient(135deg, #66bb6a, #4caf50)',
+            'order_cancelled': 'linear-gradient(135deg, #ef5350, #f44336)',
+            'payment_success': 'linear-gradient(135deg, #66bb6a, #4caf50)',
+            'payment_failed': 'linear-gradient(135deg, #ef5350, #f44336)',
+            'promotion': 'linear-gradient(135deg, #ab47bc, #9c27b0)',
+            'message': 'linear-gradient(135deg, #5c6bc0, #3f51b5)'
+        };
+        return colorMap[type] || 'linear-gradient(135deg, var(--accent-coral), var(--accent-pink))';
+    }
+
+    getNotificationIcon(type) {
+        const iconMap = {
+            'order_pending': 'fa-clock',
+            'order_confirmed': 'fa-check-circle',
+            'order_prepared': 'fa-hammer',
+            'order_shipped': 'fa-truck',
+            'order_delivered': 'fa-box-open',
+            'order_cancelled': 'fa-times-circle',
+            'payment_success': 'fa-credit-card',
+            'payment_failed': 'fa-exclamation-triangle',
+            'promotion': 'fa-gift',
+                        'message': 'fa-comment'
+        };
+        return iconMap[type] || 'fa-bell';
+    }
+
+    formatTime(timestamp) {
+        if (!timestamp) return 'Unknown';
+        
+        try {
+            const date = new Date(timestamp);
+            const now = new Date();
+            const diffInMinutes = Math.floor((now - date) / (1000 * 60));
+            
+            if (diffInMinutes < 1) return 'Just now';
+            if (diffInMinutes < 60) return `${diffInMinutes}m ago`;
+            if (diffInMinutes < 1440) return `${Math.floor(diffInMinutes / 60)}h ago`;
+            if (diffInMinutes < 10080) return `${Math.floor(diffInMinutes / 1440)}d ago`;
+            
+            return date.toLocaleDateString();
+        } catch (e) {
+            return 'Unknown';
+        }
+    }
+
+    updateBadge() {
+        if (this.badge) {
+            if (this.unreadCount > 0) {
+                this.badge.textContent = this.unreadCount > 99 ? '99+' : this.unreadCount;
+                this.badge.style.display = 'flex';
+            } else {
+                this.badge.style.display = 'none';
+            }
+        }
+    }
+
+    toggleDropdown() {
+        if (this.notificationDropdown.style.display === 'block') {
+            this.hideDropdown();
+        } else {
+            this.showDropdown();
+        }
+    }
+
+    hideDropdown() {
+        if (this.notificationDropdown) {
+            this.notificationDropdown.style.display = 'none';
+        }
+    }
+
+    startPolling() {
+        // Poll for notifications every 30 seconds, but only if user is authenticated
+        setInterval(() => {
+            if (AuthManager.isLoggedIn() && !this.isLoading) {
+                // Only silently update if dropdown is not currently visible
+                if (this.notificationDropdown.style.display !== 'block') {
+                    this.loadNotifications();
+                }
+            }
+        }, 30000);
+    }
+
+    async markAsRead(notificationId) {
+        const token = AuthManager.getAuthToken();
+        if (!token) return;
+
+        try {
+            const response = await fetch(`/api/notifications/${notificationId}/read`, {
+                method: 'PUT',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            if (response.ok) {
+                const notification = this.notifications.find(n => n.id == notificationId);
+                if (notification && !notification.is_read) {
+                    notification.is_read = true;
+                    this.unreadCount = Math.max(0, this.unreadCount - 1);
+                    this.updateBadge();
+                    this.renderNotifications();
+                }
+            }
+        } catch (error) {
+            console.error('Error marking notification as read:', error);
+        }
+    }
+
+    async markAllAsRead() {
+        const token = AuthManager.getAuthToken();
+        if (!token) {
+            showNotification('Please login to manage notifications', 'info');
+            return;
+        }
+
+        try {
+            const response = await fetch('/api/notifications/read-all', {
+                method: 'PUT',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            if (response.ok) {
+                this.notifications.forEach(n => n.is_read = true);
+                this.unreadCount = 0;
+                this.updateBadge();
+                this.renderNotifications();
+                showNotification('All notifications marked as read', 'success');
+            } else {
+                throw new Error('Failed to mark notifications as read');
+            }
+        } catch (error) {
+            console.error('Error marking all as read:', error);
+            showNotification('Failed to mark notifications as read', 'error');
+        }
+    }
+
+    handleNotificationClick(notificationId) {
+        const notification = this.notifications.find(n => n.id == notificationId);
+        if (!notification) return;
+
+        if (!notification.is_read) {
+            this.markAsRead(notificationId);
+        }
+
+        if (notification.reference_id && notification.type.startsWith('order_')) {
+            window.location.href = `/templates/Public/orders.html?highlight=${notification.reference_id}`;
+        }
+    }
+}
+
+// Enhanced Cart Manager (keeping existing functionality)
+class EnhancedCartManager {
+    constructor() {
+        this.cartItems = [];
+        this.isInitialized = false;
+        this.pendingSync = false;
+        
+        this.cartCountElement = document.querySelector('.cart-count');
+        this.cartDropdown = document.getElementById('cartDropdown');
+        this.cartDropdownItems = document.getElementById('cartDropdownItems');
+        this.cartTotal = document.getElementById('cartTotal');
+        
+        this.init();
+    }
+    
+    init() {
+        this.loadCartFromStorage();
+        this.setupEventListeners();
+        this.updateCartDisplay();
+        this.isInitialized = true;
+    }
+    
+    loadCartFromStorage() {
+        const isAuthenticated = AuthManager.isLoggedIn();
+        const userInfo = AuthManager.getAuthUser ();
+        
+        if (isAuthenticated && userInfo) {
+            const userCartKey = `cart_${userInfo.email || userInfo.id || 'user'}`;
+            const savedCart = localStorage.getItem(userCartKey);
+            
+            if (savedCart) {
+                try {
+                    this.cartItems = JSON.parse(savedCart);
+                } catch (e) {
+                    console.error('Error loading user cart:', e);
+                    this.cartItems = [];
+                }
+            }
+            
+            this.mergeGuestCart();
+        } else {
+            const guestCart = localStorage.getItem('guest_cart');
+            if (guestCart) {
+                try {
+                    this.cartItems = JSON.parse(guestCart);
+                } catch (e) {
+                    console.error('Error loading guest cart:', e);
+                    this.cartItems = [];
+                }
+            }
+        }
+    }
+    
+    mergeGuestCart() {
+        const guestCart = localStorage.getItem('guest_cart');
+        if (guestCart) {
+            try {
+                const guestItems = JSON.parse(guestCart);
+                
+                guestItems.forEach(guestItem => {
+                    const existingItem = this.cartItems.find(item => item.id === guestItem.id);
+                    if (existingItem) {
+                        existingItem.quantity += guestItem.quantity;
+                    } else {
+                        this.cartItems.push(guestItem);
+                    }
+                });
+                
+                this.saveCartToStorage();
+                localStorage.removeItem('guest_cart');
+                
+                if (guestItems.length > 0) {
+                    this.showNotification(`${guestItems.length} item(s) merged from your previous session`, 'success');
+                }
+            } catch (e) {
+                console.error('Error merging guest cart:', e);
+            }
+        }
+    }
+    
+    saveCartToStorage() {
+        const isAuthenticated = AuthManager.isLoggedIn();
+        const userInfo = AuthManager.getAuthUser ();
+        
+        if (isAuthenticated && userInfo) {
+            const userCartKey = `cart_${userInfo.email || userInfo.id || 'user'}`;
+            localStorage.setItem(userCartKey, JSON.stringify(this.cartItems));
+            this.syncWithBackend();
+        } else {
+            localStorage.setItem('guest_cart', JSON.stringify(this.cartItems));
+        }
+    }
+    
+    syncWithBackend() {
+        if (!AuthManager.isLoggedIn() || this.pendingSync) return;
+        
+        this.pendingSync = true;
+        
+        setTimeout(() => {
+            this.pendingSync = false;
+        }, 1000);
+    }
+    
+    addItem(product) {
+        if (!product.id || !product.name || !product.price) {
+            console.error('Invalid product data:', product);
+            return false;
+        }
+        
+        const existingItem = this.cartItems.find(item => item.id === product.id);
+        
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            this.cartItems.push({
+                id: product.id,
+                name: product.name,
+                price: parseFloat(product.price),
+                originalPrice: product.originalPrice ? parseFloat(product.originalPrice) : null,
+                image: product.image,
+                quantity: 1,
+                addedAt: Date.now()
+            });
+        }
+        
+        this.saveCartToStorage();
+        this.updateCartDisplay();
+        
+        return true;
+    }
+    
+    removeItem(productId) {
+        const itemIndex = this.cartItems.findIndex(item => item.id === productId);
+        
+        if (itemIndex > -1) {
+            const removedItem = this.cartItems[itemIndex];
+            this.cartItems.splice(itemIndex, 1);
+            this.saveCartToStorage();
+            this.updateCartDisplay();
+            
+            this.showNotification(`${removedItem.name} removed from cart`, 'info');
+            return true;
+        }
+        
+        return false;
+    }
+    
+    updateQuantity(productId, newQuantity) {
+        const item = this.cartItems.find(item => item.id === productId);
+        
+        if (item) {
+            if (newQuantity <= 0) {
+                this.removeItem(productId);
+            } else {
+                item.quantity = newQuantity;
+                this.saveCartToStorage();
+                this.updateCartDisplay();
+            }
+            return true;
+        }
+        
+        return false;
+    }
+    
+    clearCart() {
+        this.cartItems = [];
+        this.saveCartToStorage();
+        this.updateCartDisplay();
+        this.showNotification('Cart cleared', 'info');
+    }
+    
+    getItemCount() {
+        return this.cartItems.reduce((total, item) => total + item.quantity, 0);
+    }
+    
+    getTotal() {
+        return this.cartItems.reduce((total, item) => total + (item.price * item.quantity), 0);
+    }
+    
+    updateCartDisplay() {
+        if (!this.isInitialized) return;
+        
+        const itemCount = this.getItemCount();
+        if (this.cartCountElement) {
+            this.cartCountElement.textContent = itemCount;
+            
+            if (itemCount > 0) {
+                this.cartCountElement.classList.add('bounce');
+                setTimeout(() => {
+                    this.cartCountElement.classList.remove('bounce');
+                }, 600);
+            }
+        }
+        
+        this.updateCartDropdown();
+    }
+    
+    updateCartDropdown() {
+        if (!this.cartDropdownItems) return;
+        
+        if (this.cartItems.length === 0) {
+            this.cartDropdownItems.innerHTML = `
+                <div class="cart-empty-message">
+                    <i class="fas fa-shopping-bag"></i>
+                    <p>Your cart is empty</p>
+                    <a href="#categories" class="btn btn-primary-custom">Start Shopping</a>
+                </div>
+            `;
+            
+            if (document.getElementById('cartDropdownFooter')) {
+                document.getElementById('cartDropdownFooter').style.display = 'none';
+            }
+        } else {
+            this.cartDropdownItems.innerHTML = this.cartItems.map(item => `
+                <div class="cart-item" data-id="${item.id}">
+                    <img src="${item.image}" alt="${item.name}" class="cart-item-image" 
+                         onerror="this.src='https://via.placeholder.com/60x60/f0f0f0/666?text=IMG'">
+                    <div class="cart-item-details">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">₱${item.price.toFixed(2)}</div>
+                        <div class="cart-item-quantity">Qty: ${item.quantity}</div>
+                    </div>
+                    <button class="cart-item-remove" onclick="cartManager.removeItem('${item.id}')" 
+                            title="Remove item">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `).join('');
+            
+            if (this.cartTotal) {
+                this.cartTotal.textContent = `₱${this.getTotal().toFixed(2)}`;
+            }
+            
+            if (document.getElementById('cartDropdownFooter')) {
+                document.getElementById('cartDropdownFooter').style.display = 'block';
+            }
+        }
+    }
+    
+    setupEventListeners() {
+        const cartBtn = document.getElementById('cartBtn');
+        if (!cartBtn || !this.cartDropdown) return;
+        
+        let hoverTimeout;
+        
+        if (window.innerWidth > 768) {
+            cartBtn.addEventListener('mouseenter', () => {
+                clearTimeout(hoverTimeout);
+                this.showCartDropdown();
+            });
+            
+            cartBtn.addEventListener('mouseleave', () => {
+                hoverTimeout = setTimeout(() => {
+                    this.hideCartDropdown();
+                }, 300);
+            });
+            
+            this.cartDropdown.addEventListener('mouseenter', () => {
+                clearTimeout(hoverTimeout);
+            });
+            
+            this.cartDropdown.addEventListener('mouseleave', () => {
+                hoverTimeout = setTimeout(() => {
+                    this.hideCartDropdown();
+                }, 300);
+            });
+        } else {
+            cartBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                if (this.cartDropdown.style.display === 'block') {
+                    this.hideCartDropdown();
+                } else {
+                    this.showCartDropdown();
+                }
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!cartBtn.contains(e.target) && !this.cartDropdown.contains(e.target)) {
+                    this.hideCartDropdown();
+                }
+            });
+        }
+        
+        window.addEventListener('resize', () => {
+            if (window.innerWidth <= 768) {
+                this.cartDropdown.style.position = 'fixed';
+            } else {
+                this.cartDropdown.style.position = 'absolute';
+            }
+        });
+    }
+    
+    showCartDropdown() {
+        if (this.cartDropdown) {
+            this.cartDropdown.style.display = 'block';
+            this.updateCartDropdown();
+        }
+    }
+    
+    hideCartDropdown() {
+        if (this.cartDropdown) {
+            this.cartDropdown.style.display = 'none';
+        }
+    }
+    
+    showNotification(message, type = 'info') {
+        document.querySelectorAll('.toast').forEach(toast => toast.remove());
+        
+        const toast = document.createElement('div');
+        toast.className = `toast toast-${type}`;
+        
+        const icons = {
+            success: 'fa-check-circle',
+            error: 'fa-exclamation-circle', 
+            warning: 'fa-exclamation-triangle',
+            info: 'fa-info-circle'
+        };
+        
+        toast.innerHTML = `
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <i class="fas ${icons[type] || icons.info}"></i>
+                <span>${message}</span>
+            </div>
+            <button onclick="this.parentElement.remove()" 
+                    style="background: none; border: none; color: inherit; font-size: 1.2rem; cursor: pointer; margin-left: auto;">&times;</button>
+        `;
+        
+        document.body.appendChild(toast);
+        
+        setTimeout(() => {
+            if (toast.parentElement) {
+                toast.remove();
+            }
+        }, 4000);
+    }
+}
+
+// Message Manager Class
+class MessageManager {
+    constructor() {
+        this.messages = [];
+        this.unreadCount = 0;
+        this.messageBtn = document.getElementById('messageBtn');
+        this.messageDropdown = document.getElementById('messageDropdown');
+        this.messageList = document.getElementById('messageList');
+        this.isLoading = false;
+        this.hideTimeout = null;
+        
+        this.init();
+    }
+    
+    async init() {
+        this.setupEventListeners();
+        
+        if (AuthManager.isLoggedIn()) {
+            await this.loadMessages();
+        } else {
+            this.renderUnauthenticatedState();
+        }
+    }
+
+    setupEventListeners() {
+        if (!this.messageBtn || !this.messageDropdown) {
+            console.warn('Message elements not found');
+            return;
+        }
+
+        // Desktop hover behavior
+        if (window.innerWidth > 768) {
+            this.messageBtn.addEventListener('mouseenter', () => {
+                this.showDropdown();
+            });
+
+            this.messageDropdown.addEventListener('mouseenter', () => {
+                clearTimeout(this.hideTimeout);
+            });
+
+            this.messageBtn.addEventListener('mouseleave', () => {
+                this.hideTimeout = setTimeout(() => {
+                    if (!this.messageDropdown.matches(':hover')) {
+                        this.hideDropdown();
+                    }
+                }, 100);
+            });
+
+            this.messageDropdown.addEventListener('mouseleave', () => {
+                this.hideDropdown();
+            });
+        } else {
+            // Mobile tap behavior
+            this.messageBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                this.toggleDropdown();
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!this.messageBtn.contains(e.target) && 
+                    !this.messageDropdown.contains(e.target)) {
+                    this.hideDropdown();
+                }
+            });
+        }
+
+        // Mark all as read button
+        const markAllReadBtn = document.getElementById('markAllMessagesRead');
+        if (markAllReadBtn) {
+            markAllReadBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                this.markAllAsRead();
+            });
+        }
+    }
+
+    showDropdown() {
+        if (!this.messageDropdown) return;
+        
+        clearTimeout(this.hideTimeout);
+        this.messageDropdown.style.display = 'block';
+        
+        if (AuthManager.isLoggedIn()) {
+            if (this.messages.length === 0 && !this.isLoading) {
+                this.loadMessages();
+            }
+        } else {
+            this.renderUnauthenticatedState();
+        }
+    }
+
+    hideDropdown() {
+        if (this.messageDropdown) {
+            this.messageDropdown.style.display = 'none';
+        }
+    }
+
+    toggleDropdown() {
+        if (this.messageDropdown.style.display === 'block') {
+            this.hideDropdown();
+        } else {
+            this.showDropdown();
+        }
+    }
+
+    async loadMessages() {
+        if (this.isLoading) return;
+        
+        const token = AuthManager.getAuthToken();
+        if (!token) {
+            this.renderUnauthenticatedState();
+            return;
+        }
+
+        this.isLoading = true;
+        
+        if (this.messageList) {
+            this.messageList.innerHTML = `
+                <div class="loading-messages">
+                    <div class="spinner"></div>
+                    <p style="margin-top: 10px; font-size: 0.9rem; color: #666;">Loading messages...</p>
+                </div>
+            `;
+        }
+
+        try {
+            // For now, show sample messages since backend endpoint may not exist
+            this.messages = [
+                {
+                    id: 1,
+                    sender: 'Customer Support',
+                    preview: 'Thank you for your recent order! Your items are being prepared for shipment.',
+                    time: '2 hours ago',
+                    is_read: false,
+                    avatar: 'CS'
+                },
+                {
+                    id: 2,
+                    sender: 'Order Updates',
+                    preview: 'Your order #12345 has been shipped and is on its way to you.',
+                    time: '1 day ago',
+                    is_read: true,
+                    avatar: 'OU'
+                }
+            ];
+            
+            this.unreadCount = this.messages.filter(msg => !msg.is_read).length;
+            this.renderMessages();
+            
+        } catch (error) {
+            console.error('Error loading messages:', error);
+            this.handleMessageLoadError(error);
+        } finally {
+            this.isLoading = false;
+        }
+    }
+
+    handleMessageLoadError(error) {
+        if (this.messageList) {
+            this.messageList.innerHTML = `
+                <div class="message-empty">
+                    <i class="fas fa-exclamation-triangle                    </i>
+                    <p>Failed to load messages</p>
+                    <small>${error.message}</small>
+                    <button onclick="messageManager.loadMessages()" 
+                            class="btn btn-primary-custom btn-sm mt-3">
+                        <i class="fas fa-sync"></i> Retry
+                    </button>
+                </div>
+            `;
+        }
+    }
+
+    renderUnauthenticatedState() {
+        if (!this.messageList) return;
+        
+        this.messageList.innerHTML = `
+            <div class="message-empty">
+                <i class="fas fa-comments"></i>
+                <p>Login to view messages</p>
+                <small>Sign in to see your messages and communications</small>
+                <a href="/templates/Authenticator/login.html" 
+                   class="btn btn-primary-custom btn-sm mt-3">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+            </div>
+        `;
+    }
+
+    renderMessages() {
+        if (!this.messageList) return;
+
+        if (!this.messages || this.messages.length === 0) {
+            this.messageList.innerHTML = `
+                <div class="message-empty">
+                    <i class="fas fa-comments"></i>
+                    <p>No messages yet</p>
+                    <small>Your messages and communications will appear here</small>
+                </div>
+            `;
+            return;
+        }
+
+        this.messageList.innerHTML = this.messages.map(message => `
+            <div class="message-item ${message.is_read ? '' : 'unread'}" 
+                 data-id="${message.id}">
+                <div class="message-avatar">
+                    ${message.avatar}
+                </div>
+                <div class="message-content">
+                    <div class="message-sender">${message.sender}</div>
+                    <div class="message-preview">${message.preview}</div>
+                    <div class="message-time">${message.time}</div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    markAllAsRead() {
+        this.messages.forEach(message => message.is_read = true);
+        this.unreadCount = 0;
+        this.renderMessages();
+    }
+}
+
+// Replace the handleLogin function with this:
+async function handleLogin(email, password) {
+    try {
+        // Show loading state
+        const loginButton = document.querySelector('#loginButton');
+        if (loginButton) {
+            loginButton.disabled = true;
+            loginButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
+        }
+
+        // Make login request
+        const response = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ email, password })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || 'Login failed');
+        }
+
+        // Store auth data
+        localStorage.setItem('auth_user', JSON.stringify(data.user));
+        localStorage.setItem('auth_token', data.token);
+
+        // Update UI state
+        document.dispatchEvent(new CustomEvent('auth:login', { detail: data.user }));
+
+        // Handle redirects
+        const redirect = sessionStorage.getItem('redirect_after_login') || '/';
+        sessionStorage.removeItem('redirect_after_login');
+        
+        // Handle pending cart
+        const pendingCart = sessionStorage.getItem('pending_cart_item');
+        if (pendingCart) {
+            const product = JSON.parse(pendingCart);
+            sessionStorage.removeItem('pending_cart_item');
+            if (cartManager) {
+                cartManager.addItem(product);
+                showNotification(`${product.name} added to cart`, 'success');
+            }
+        }
+
+        window.location.href = redirect;
+
+    } catch (error) {
+        console.error('Login error:', error);
+        showNotification(error.message || 'Login failed', 'error');
+        
+        // Reset button state
+        const loginButton = document.querySelector('#loginButton');
+        if (loginButton) {
+            loginButton.disabled = false;
+            loginButton.innerHTML = 'Login';
+        }
+    }
+}
+
+// Initialize managers globally
+let cartManager;
+let notificationManager;
+let messageManager;
+
+function initializeApp() {
+    setupEventListeners();
+    startCountdownTimer();
+    initializeAnimations();
+    handleMobileMenu();
+    
+    cartManager = new EnhancedCartManager();
+    
+    // Initialize notification manager for all users (handles auth internally)
+    notificationManager = new NotificationManager();
+    
+    // Initialize message manager for all users
+    messageManager = new MessageManager();
+    
+    // Check and update auth state on load
+    if (AuthManager.isLoggedIn()) {
+        AuthManager.updateLoginState(true);
+        
+        // Initialize features that require authentication
+        if (notificationManager) notificationManager.init();
+        if (messageManager) messageManager.init();
+    }
+
+    // Add auth state change listener
+    window.addEventListener('storage', function(e) {
+        if (e.key === 'auth_user' || e.key === 'auth_token') {
+            const isLoggedIn = AuthManager.isLoggedIn();
+            AuthManager.updateLoginState(isLoggedIn);
+            
+            // Reinitialize managers if auth changes
+            if (notificationManager) {
+                notificationManager.init();
+            }
+            if (messageManager) {
+                messageManager.init();
+            }
+            if (cartManager) {
+                cartManager.loadCartFromStorage();
+                cartManager.updateCartDisplay();
+            }
+        }
+    });
+}
+
+// Event Listeners Setup
+function setupEventListeners() {
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('.add-to-cart')) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            const button = e.target.closest('.add-to-cart');
+            const product = {
+                id: button.dataset.id,
+                name: button.dataset.name,
+                price: button.dataset.price,
+                originalPrice: button.dataset.originalPrice,
+                image: button.dataset.image
+            };
+            
+            handleAddToCart(product, button);
+        }
+    });
+
+    setupNewsletterForm();
+    setupProductActions();
+    setupSmoothScrolling();
+    
+    window.addEventListener('scroll', handleScroll);
+    handleMobileMenu();
+    document.addEventListener('keydown', handleKeyboardShortcuts);
+}
+
+function handleAddToCart(product, button) {
+    if (!product.id || !product.name || !product.price) {
+        showNotification('Invalid product data', 'error');
+        return;
+    }
+    
+    if (!AuthManager.isLoggedIn()) {
+        const proceed = confirm('Please login to add items to your cart. Do you want to login now?');
+        if (proceed) {
+            sessionStorage.setItem('pending_cart_item', JSON.stringify(product));
+            AuthManager.checkAuthAndRedirect();
+        }
+        return;
+    }
+    
+    if (cartManager && cartManager.addItem(product)) {
+        animateAddToCart(button);
+        cartManager.showNotification(`${product.name} added to cart!`, 'success');
+    } else {
+        showNotification('Failed to add item to cart', 'error');
+    }
+}
+
+function animateAddToCart(button) {
+    const originalContent = button.innerHTML;
+    const originalStyle = {
+        background: button.style.background,
+        color: button.style.color,
+        transform: button.style.transform
+    };
+    
+    button.innerHTML = '<i class="fas fa-check"></i>';
+    button.style.background = 'var(--accent-coral)';
+    button.style.color = 'white';
+    button.style.transform = 'scale(1.1)';
+    
+    setTimeout(() => {
+        button.innerHTML = originalContent;
+        button.style.background = originalStyle.background;
+        button.style.color = originalStyle.color;
+        button.style.transform = originalStyle.transform;
+    }, 1200);
+}
+
+function setupNewsletterForm() {
+    const newsletterForm = document.querySelector('.newsletter-form');
+    if (!newsletterForm) return;
+    
+    const submitBtn = newsletterForm.querySelector('.btn-newsletter');
+    const emailInput = newsletterForm.querySelector('input[type="email"]');
+    
+    if (submitBtn && emailInput) {
+        submitBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            const email = emailInput.value.trim();
+            if (validateEmail(email)) {
+                showNotification('Thank you for subscribing to our newsletter!', 'success');
+                emailInput.value = '';
+            } else {
+                showNotification('Please enter a valid email address.', 'error');
+            }
+        });
+        
+        emailInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                submitBtn.click();
+            }
+        });
+    }
+}
+
+function validateEmail(email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+}
+
+function setupProductActions() {
+    document.addEventListener('click', (e) => {
+        const actionBtn = e.target.closest('.product-actions .action-btn:not(.add-to-cart)');
+        if (!actionBtn) return;
+        
+        e.preventDefault();
+        e.stopPropagation();
+        
+        const icon = actionBtn.querySelector('i');
+        
+        if (icon.classList.contains('fa-heart')) {
+            if (!AuthManager.isLoggedIn()) {
+                const proceed = confirm('Please login to manage your wishlist. Do you want to login now?');
+                if (proceed) {
+                    AuthManager.checkAuthAndRedirect();
+                }
+                return;
+            }
+            
+            if (icon.classList.contains('fas')) {
+                icon.classList.replace('fas', 'far');
+                showNotification('Removed from wishlist', 'info');
+            } else {
+                icon.classList.replace('far', 'fas');
+                showNotification('Added to wishlist', 'success');
+            }
+        } else if (icon.classList.contains('fa-eye')) {
+            showNotification('Quick view feature coming soon!', 'info');
+        }
+    });
+}
+
+function setupSmoothScrolling() {
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            const targetId = anchor.getAttribute('href');
+            if (targetId === '#') return;
+            
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                const offsetTop = targetElement.offsetTop - 80;
+                
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+}
+
+function startCountdownTimer() {
+    const days = document.getElementById('days');
+    const hours = document.getElementById('hours');
+    const minutes = document.getElementById('minutes');
+    const seconds = document.getElementById('seconds');
+    
+    if (!days || !hours || !minutes || !seconds) return;
+    
+    const targetDate = new Date().getTime() + (2 * 24 * 60 * 60 * 1000) + (14 * 60 * 60 * 1000) + (28 * 60 * 1000) + (45 * 1000);
+    
+    countdownTimer = setInterval(() => {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+        
+        if (distance < 0) {
+            clearInterval(countdownTimer);
+            document.querySelector('.flash-sale-section')?.classList.add('sale-ended');
+            return;
+        }
+        
+        const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((distance % (1000 * 60)) / 1000);
+        
+        days.textContent = String(d).padStart(2, '0');
+        hours.textContent = String(h).padStart(2, '0');
+        minutes.textContent = String(m).padStart(2, '0');
+        seconds.textContent = String(s).padStart(2, '0');
+    }, 1000);
+}
+
+function initializeAnimations() {
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('fade-in');
+            }
+        });
+    }, observerOptions);
+    
+    document.querySelectorAll('.sale-product-card, .category-card, .section-header').forEach(el => {
+        observer.observe(el);
+    });
+}
+
+function handleMobileMenu() {
+    const navbarToggler = document.querySelector('.navbar-toggler');
+    const navbarCollapse = document.querySelector('.navbar-collapse');
+    
+    if (navbarToggler && navbarCollapse) {
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navbarCollapse.classList.remove('show');
+            });
+        });
+    }
+    
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 992 && navbarCollapse) {
+            navbarCollapse.classList.remove('show');
+        }
+    });
+}
+
+function handleScroll() {
+    const scrollTop = window.pageYOffset;
+    const navbar = document.querySelector('.main-header');
+    
+    if (navbar) {
+        if (scrollTop > 100) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    }
+}
+
+function handleKeyboardShortcuts(e) {
+    if (e.key === 'Escape') {
+        if (cartManager && cartManager.cartDropdown.style.display === 'block') {
+            cartManager.hideCartDropdown();
+        }
+        
+        if (notificationManager && notificationManager.notificationDropdown.style.display === 'block') {
+            notificationManager.hideDropdown();
+        }
+        
+        if (messageManager && messageManager.messageDropdown.style.display === 'block') {
+            messageManager.hideDropdown();
+        }
+        
+        const navbarCollapse = document.querySelector('.navbar-collapse.show');
+        if (navbarCollapse) {
+            navbarCollapse.classList.remove('show');
+        }
+    }
+    
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault();
+        const searchInput = document.querySelector('.search-input');
+        if (searchInput) {
+            searchInput.focus();
+        }
+    }
+}
+
+function showNotification(message, type = 'info') {
+    document.querySelectorAll('.toast').forEach(toast => toast.remove());
+    
+    const toast = document.createElement('div');
+    toast.className = `toast toast-${type}`;
+    
+    const icons = {
+        success: 'fa-check-circle',
+        error: 'fa-exclamation-circle',
+        warning: 'fa-exclamation-triangle',
+        info: 'fa-info-circle'
+    };
+    
+    toast.innerHTML = `
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <i class="fas ${icons[type] || icons.info}"></i>
+            <span>${message}</span>
+        </div>
+        <button onclick="this.parentElement.remove()" 
+                style="background: none; border: none; color: inherit; font-size: 1.2rem; cursor: pointer; margin-left: auto;">&times;</button>
+    `;
+    
+    document.body.appendChild(toast);
+    
+    setTimeout(() => {
+        if (toast.parentElement) {
+            toast.remove();
+        }
+    }, 4000);
+}
+
+// Initialize everything when DOM is loaded
+document.addEventListener('DOMContentLoaded', function() {
+    try {
+        initializeApp();
+        
+        const images = document.querySelectorAll('img');
+        images.forEach(img => {
+            if (!img.hasAttribute('loading')) {
+                img.setAttribute('loading', 'lazy');
+            }
+            
+            img.addEventListener('error', function() {
+                if (!this.hasAttribute('data-error-handled')) {
+                    this.setAttribute('data-error-handled', 'true');
+                    this.src = 'https://via.placeholder.com/400x400/f0f0f0/666?text=Image+Not+Found';
+                }
+            });
+        });
+        
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                if (countdownTimer) {
+                    clearInterval(countdownTimer);
+                }
+            } else {
+                startCountdownTimer();
+                // Refresh notifications when page becomes visible
+                if (notificationManager && AuthManager.isLoggedIn()) {
+                    notificationManager.loadNotifications();
+                }
+            }
+        });
+        
+        window.addEventListener('storage', function(e) {
+            if (e.key && e.key.includes('cart') && cartManager) {
+                cartManager.loadCartFromStorage();
+                cartManager.updateCartDisplay();
+            }
+            
+            // Handle auth changes across tabs
+            if (e.key === 'auth_user' || e.key === 'auth_token') {
+                const isLoggedIn = AuthManager.isLoggedIn();
+                AuthManager.updateLoginState(isLoggedIn);
+                
+                // Reinitialize managers if auth changes
+                if (notificationManager) {
+                    notificationManager.init();
+                }
+                if (messageManager) {
+                    messageManager.init();
+                }
+                if (cartManager) {
+                    cartManager.loadCartFromStorage();
+                    cartManager.updateCartDisplay();
+                }
+            }
+        });
+    } catch (error) {
+        console.error('Error initializing app:', error);
+        showNotification('Application initialization failed. Please refresh the page.', 'error');
+    }
+});
+
+// Export for global access
+window.EcommerceApp = {
+    cartManager: () => cartManager,
+    notificationManager: () => notificationManager,
+    messageManager: () => messageManager,
+    AuthManager,
+    SessionManager,
+    showNotification,
+    initializeApp,
+    handleLogin
+};
+
+// Legacy support
+window.openCart = () => cartManager?.showCartDropdown();
+window.closeCart = () => cartManager?.hideCartDropdown();
+window.addItemToCart = (product) => cartManager?.addItem(product);
+window.logout = () => AuthManager.logout();
+
+</script>
+</body>
+</html>
